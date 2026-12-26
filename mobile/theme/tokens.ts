@@ -1,8 +1,8 @@
 /**
  * Design tokens: the only place raw colours, sizes and fonts are defined.
  *
- * Palette colours are the brand values. Several of them (gold, teal, greenâ€¦) are too light to read
- * as text, so each also has a `â€¦Soft` background and a `â€¦Text` colour that pass WCAG AA.
+ * Palette colours are the brand values. Several of them (gold, teal, green…) are too light to read
+ * as text, so each also has a `…Soft` background and a `…Text` colour that pass WCAG AA.
  * `__tests__/contrast.test.ts` enforces every pair.
  */
 /**
@@ -62,13 +62,13 @@ const dark: Palette = {
   onAccent: '#0C0A24',
   accentSoft: '#332A1A',
   accentText: '#FBBF24',
-  background: '#0C0A24',
-  surface: '#18153D',
-  surfaceAlt: '#221E4E',
-  surfaceRaised: '#3B3577',
-  textPrimary: '#F5F3FF',
-  textSecondary: '#ABA7D3',
-  border: '#2D2963',
+  background: '#130B3A',
+  surface: '#1E1550',
+  surfaceAlt: '#2A1F63',
+  surfaceRaised: '#43378A',
+  textPrimary: '#F7F4FF',
+  textSecondary: '#B4AEDB',
+  border: '#382D74',
   borderStrong: '#7470A8',
   success: '#22C55E',
   successSoft: '#123028',
@@ -88,19 +88,25 @@ const dark: Palette = {
 export const palettes = { light, dark } satisfies Record<string, Palette>;
 export type Scheme = keyof typeof palettes;
 
-type Gradient = readonly [string, string];
+type Gradient = readonly [string, string, ...string[]];
 
 /** Brand gradients, for decoration only: white text on the violet end fails AA. */
 export const decorGradients: Record<Scheme, Gradient> = {
-  light: ['#5B4CF5', '#8B5CF6'],
-  dark: ['#6D5EFF', '#A78BFA'],
+  light: ['#5B4CF5', '#8B5CF6', '#EC4899'],
+  dark: ['#6D5EFF', '#A78BFA', '#F472B6'],
 };
 
-/** Same hues, slightly deeper, for anywhere `onGradient` text sits on top. */
+/**
+ * Indigo through violet to magenta: the hero and main buttons. Every stop is deep enough for
+ * `onGradient` text, which the contrast test checks.
+ */
 export const textGradients: Record<Scheme, Gradient> = {
-  light: ['#5B4CF5', '#7C4DF0'],
-  dark: ['#4F41E0', '#7A3FE0'],
+  light: ['#4F3BEF', '#7C3AED', '#BE1FBF'],
+  dark: ['#4434D4', '#6D28D9', '#A21CAF'],
 };
+
+/** Glows drifting through the hero gradient: a warm one and a cool one. */
+export const heroGlows = { warm: '#FB923C', cool: '#22D3EE' } as const;
 
 /** A soft glow of colour behind a screen. Position and size are fractions of the screen. */
 export interface Orb {
@@ -117,25 +123,26 @@ export const backdrops: Record<
   { base: readonly [string, string]; orbs: Orb[]; stars: number }
 > = {
   light: {
-    base: ['#F7F5FF', '#F1EEFF'],
+    base: ['#ECE6FF', '#FCEAF4'],
     orbs: [
-      { color: '#C4B5FD', opacity: 0.55, x: 1, y: 0.02, r: 0.75 },
-      { color: '#FBCFE8', opacity: 0.45, x: -0.05, y: 0.45, r: 0.6 },
-      { color: '#BAE6FD', opacity: 0.4, x: 0.95, y: 0.9, r: 0.65 },
+      { color: '#A78BFA', opacity: 0.75, x: 1.05, y: 0.08, r: 0.95 },
+      { color: '#F9A8D4', opacity: 0.7, x: -0.1, y: 0.42, r: 0.8 },
+      { color: '#FDBA74', opacity: 0.55, x: 0.15, y: 0.95, r: 0.7 },
+      { color: '#7DD3FC', opacity: 0.6, x: 1, y: 0.78, r: 0.75 },
     ],
     stars: 0,
   },
   dark: {
-    base: ['#0C0A24', '#130F38'],
+    base: ['#2A0F63', '#080B2A'],
     orbs: [
-      { color: '#6D5EFF', opacity: 0.4, x: 1, y: 0, r: 0.8 },
-      { color: '#C026D3', opacity: 0.2, x: -0.1, y: 0.5, r: 0.65 },
-      { color: '#0EA5E9', opacity: 0.16, x: 0.9, y: 0.95, r: 0.7 },
+      { color: '#8B5CF6', opacity: 0.8, x: 1.05, y: 0.05, r: 1 },
+      { color: '#EC4899', opacity: 0.5, x: -0.15, y: 0.4, r: 0.75 },
+      { color: '#22D3EE', opacity: 0.4, x: 1.05, y: 0.85, r: 0.8 },
+      { color: '#6366F1', opacity: 0.55, x: 0, y: 1, r: 0.7 },
     ],
-    stars: 18,
+    stars: 28,
   },
 };
-
 /**
  * Cards. In the dark they are frosted glass: a translucent fill, a thin light edge and a sheen
  * across the top. No real blur, which is slow on low-cost phones.
@@ -152,18 +159,18 @@ export const glass: Record<
   }
 > = {
   light: {
-    fill: '#FFFFFF',
-    edge: 'rgba(91, 76, 245, 0.10)',
-    sheen: ['rgba(255, 255, 255, 0)', 'rgba(255, 255, 255, 0)'],
-    highlight: 'rgba(255, 255, 255, 0.18)',
+    fill: 'rgba(255, 255, 255, 0.55)',
+    edge: 'rgba(255, 255, 255, 0.95)',
+    sheen: ['rgba(255, 255, 255, 0.55)', 'rgba(255, 255, 255, 0)'],
+    highlight: 'rgba(255, 255, 255, 0.3)',
     bar: '#FFFFFF',
   },
   dark: {
-    fill: 'rgba(30, 26, 74, 0.72)',
-    edge: 'rgba(196, 186, 255, 0.14)',
-    sheen: ['rgba(255, 255, 255, 0.07)', 'rgba(255, 255, 255, 0)'],
-    highlight: 'rgba(255, 255, 255, 0.16)',
-    bar: '#1A1642',
+    fill: 'rgba(255, 255, 255, 0.07)',
+    edge: 'rgba(255, 255, 255, 0.18)',
+    sheen: ['rgba(255, 255, 255, 0.13)', 'rgba(255, 255, 255, 0)'],
+    highlight: 'rgba(255, 255, 255, 0.2)',
+    bar: '#1B1446',
   },
 };
 
@@ -275,7 +282,7 @@ export const roleAccents = {
   partner: '#0EA5E9',
 } as const;
 
-/** 4-pt scale: key Ã— 4 = dp. */
+/** 4-pt scale: key × 4 = dp. */
 export const spacing = {
   0: 0,
   0.5: 2,

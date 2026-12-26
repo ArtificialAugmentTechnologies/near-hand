@@ -44,7 +44,7 @@ export function DaysField<T extends FieldValues>({ control, name, label }: Field
               aria-checked={selected}
               accessibilityLabel={part(date, { weekday: 'long', day: 'numeric', month: 'long' })}
               className={`min-w-[60px] items-center rounded-md border px-2 py-2 ${
-                selected ? 'border-primary bg-primary' : 'border-border bg-surface'
+                selected ? 'border-primary bg-primary' : 'border-glassEdge bg-glass'
               }`}
             >
               <Text variant="caption" color={color}>

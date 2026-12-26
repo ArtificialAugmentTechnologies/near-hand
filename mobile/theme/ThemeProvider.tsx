@@ -18,14 +18,20 @@ import {
 const toChannels = (hex: string) =>
   [1, 3, 5].map((start) => parseInt(hex.slice(start, start + 2), 16)).join(' ');
 
-const toCssVars = (palette: Palette) =>
-  vars(
-    Object.fromEntries(
-      Object.entries(palette).map(([name, hex]) => [`--color-${name}`, toChannels(hex)]),
+/** Palette colours, plus the frosted fill and rim behind `bg-glass` and `border-glassEdge`. */
+const toCssVars = (scheme: Scheme) =>
+  vars({
+    ...Object.fromEntries(
+      Object.entries(palettes[scheme] as Palette).map(([name, hex]) => [
+        `--color-${name}`,
+        toChannels(hex),
+      ]),
     ),
-  );
+    '--glass': glass[scheme].fill,
+    '--glass-edge': glass[scheme].edge,
+  });
 
-const cssVars = { light: toCssVars(palettes.light), dark: toCssVars(palettes.dark) };
+const cssVars = { light: toCssVars('light'), dark: toCssVars('dark') };
 
 const buildTheme = (scheme: Scheme) => ({
   scheme,

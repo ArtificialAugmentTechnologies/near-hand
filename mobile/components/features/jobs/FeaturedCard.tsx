@@ -29,7 +29,7 @@ export function FeaturedCard({ match: { job, reasons } }: { match: JobMatch }) {
         borderRadius: radii.xl,
         boxShadow: shadows.card,
       }}
-      className="flex-1 overflow-hidden rounded-xl border border-border bg-surface"
+      className="flex-1 overflow-hidden rounded-xl border border-glassEdge bg-glass"
     >
       <JobArt verticalId={job.verticalId} roleId={job.roleId} height={104} iconSize={56} />
       <View className="gap-1 p-4">
@@ -61,7 +61,7 @@ export function FeaturedCard({ match: { job, reasons } }: { match: JobMatch }) {
 export const FeaturedCardSkeleton = () => (
   <View
     style={{ width: FEATURED_WIDTH }}
-    className="gap-3 rounded-xl border border-border bg-surface p-4"
+    className="gap-3 rounded-xl border border-glassEdge bg-glass p-4"
   >
     <Skeleton height={90} radius={radii.sm} />
     <Skeleton width="70%" height={18} />

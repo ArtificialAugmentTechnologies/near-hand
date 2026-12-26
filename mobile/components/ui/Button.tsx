@@ -40,7 +40,9 @@ export function Button({
 }: ButtonProps) {
   const { colors, textGradient, shadows, glass } = useTheme();
   const { box, content } = variants[variant];
-  const tint = hero ? onGradient : colors[content];
+  // Primary buttons all wear the glossy gradient; only the hero one also glows.
+  const gradient = hero || variant === 'primary';
+  const tint = gradient ? onGradient : colors[content];
   const inactive = disabled || loading;
   // The main action glows in its own colour; it dims with the button when unavailable.
   const glow = hero && !disabled ? { boxShadow: shadows.glow, borderRadius: radii.md } : undefined;
@@ -53,10 +55,10 @@ export function Button({
       accessibilityState={{ disabled: inactive, busy: loading }}
       containerStyle={[compact ? { alignSelf: 'flex-start' } : undefined, glow]}
       className={`min-h-[54px] flex-row items-center justify-center overflow-hidden rounded-md px-5 py-3 ${
-        hero ? '' : box
+        gradient ? '' : box
       } ${disabled ? 'opacity-50' : ''}`}
     >
-      {hero && (
+      {gradient && (
         <>
           <LinearGradient
             colors={textGradient}

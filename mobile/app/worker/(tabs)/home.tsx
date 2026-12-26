@@ -14,7 +14,7 @@ import { JobCard, JobCardSkeleton } from '@/components/features/jobs/JobCard';
 import { useTabBarSpace } from '@/components/features/TabBar';
 import { InviteCard, TodayShiftCard } from '@/components/features/worker/ActionCards';
 import { HomeHero } from '@/components/features/worker/HomeHero';
-import { Appear, Chip, EmptyState, ErrorState, Text, toIconName } from '@/components/ui';
+import { Appear, Chip, EmptyState, ErrorState, Page, Text, toIconName } from '@/components/ui';
 import { useApplications, useJobList, useRecommended, useWorkerSummary } from '@/hooks/useJobs';
 import { useLocale } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -129,7 +129,7 @@ export default function WorkerHome() {
   );
 
   return (
-    <>
+    <Page>
       {/* White clock and battery only while the indigo header is behind them. */}
       {focused && overHero && <StatusBar style="light" />}
       <FlatList
@@ -179,6 +179,6 @@ export default function WorkerHome() {
         contentContainerStyle={{ paddingBottom: bottom }}
         showsVerticalScrollIndicator={false}
       />
-    </>
+    </Page>
   );
 }

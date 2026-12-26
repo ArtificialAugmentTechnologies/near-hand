@@ -81,7 +81,7 @@ export default function PartnerEarnings() {
 }
 
 const Stat = ({ label, value = '–' }: { label: string; value?: string }) => (
-  <View className="flex-1 gap-1 rounded-lg border border-border bg-surface p-4">
+  <View className="flex-1 gap-1 rounded-lg border border-glassEdge bg-glass p-4">
     <Text variant="priceLarge" color="accentText" tabular>
       {value}
     </Text>

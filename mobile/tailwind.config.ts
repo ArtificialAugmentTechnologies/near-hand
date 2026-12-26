@@ -16,7 +16,13 @@ export default {
   // eslint-disable-next-line @typescript-eslint/no-require-imports -- the preset ships no ES export
   presets: [require('nativewind/preset')],
   theme: {
-    colors: { ...colors, transparent: 'transparent' },
+    // `glass` and `glassEdge` are already translucent, so they take no opacity modifier.
+    colors: {
+      ...colors,
+      glass: 'var(--glass)',
+      glassEdge: 'var(--glass-edge)',
+      transparent: 'transparent',
+    },
     spacing: px(spacing),
     borderRadius: { none: '0px', ...px(radii) },
   },

@@ -20,7 +20,7 @@ export function Chip({ label, selected = false, onPress, icon, accent }: ChipPro
       accessibilityState={{ selected }}
       aria-selected={selected}
       className={`min-h-[48px] flex-row items-center gap-2 rounded-full border px-4 py-2 ${
-        selected ? 'border-primary bg-primary' : 'border-border bg-surface'
+        selected ? 'border-primary bg-primary' : 'border-glassEdge bg-glass'
       }`}
     >
       {icon && accent && (

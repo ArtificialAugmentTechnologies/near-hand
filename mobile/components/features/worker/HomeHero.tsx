@@ -15,13 +15,11 @@ import {
 } from '@/components/ui';
 import { useSetAvailable } from '@/hooks/useJobs';
 import { useSession } from '@/store/session';
-import { useTheme } from '@/theme/ThemeProvider';
-import { onGradient, radii, spacing } from '@/theme/tokens';
+import { onGradient, onGradientGlass, radii, spacing } from '@/theme/tokens';
 
 const onHero = { color: onGradient };
 /** Darkens rather than lightens, so white text on top stays readable. */
 const SHADE = 'rgba(15, 18, 34, 0.14)';
-const OVERLAP = 36;
 
 function greetingKey(hour: number) {
   if (hour < 12) return 'home.goodMorning';
@@ -40,7 +38,7 @@ export function HomeHero({ summary }: { summary?: WorkerSummary }) {
         style={{
           paddingTop: insets.top + spacing[5],
           paddingHorizontal: spacing[5],
-          paddingBottom: OVERLAP + spacing[5],
+          paddingBottom: spacing[6],
           borderBottomLeftRadius: radii.xl,
           borderBottomRightRadius: radii.xl,
           gap: spacing[5],
@@ -78,10 +76,8 @@ export function HomeHero({ summary }: { summary?: WorkerSummary }) {
           <Stat icon="job" value={summary && String(summary.shiftsDone)} label={t('home.shifts')} />
           <Stat icon="star" value={summary?.rating.toFixed(1)} label={t('home.rating')} />
         </PressableScale>
-      </HeroGradient>
-      <View className="px-4" style={{ marginTop: -OVERLAP }}>
         <AvailabilityCard available={summary?.available ?? false} />
-      </View>
+      </HeroGradient>
     </View>
   );
 }
@@ -120,19 +116,24 @@ function Stat({ icon, value, label }: { icon: IconName; value?: string; label: s
 
 function AvailabilityCard({ available }: { available: boolean }) {
   const { t } = useTranslation();
-  const { shadows } = useTheme();
   const save = useSetAvailable();
   const on = save.isPending ? save.variables : available;
 
   return (
     <View
-      className="flex-row items-center gap-3 rounded-lg border border-border bg-surface p-4"
-      style={{ boxShadow: shadows.raised }}
+      className="flex-row items-center gap-3 rounded-lg p-4"
+      style={{
+        backgroundColor: onGradientGlass.fill,
+        borderWidth: 1,
+        borderColor: onGradientGlass.edge,
+      }}
     >
       <View className={`h-3 w-3 rounded-full ${on ? 'bg-success' : 'bg-borderStrong'}`} />
       <View className="flex-1">
-        <Text variant="bodyStrong">{t(on ? 'home.available' : 'home.notAvailable')}</Text>
-        <Text variant="caption" color="textSecondary">
+        <Text variant="bodyStrong" style={onHero}>
+          {t(on ? 'home.available' : 'home.notAvailable')}
+        </Text>
+        <Text variant="caption" style={onHero}>
           {t(on ? 'home.availableBody' : 'home.notAvailableBody')}
         </Text>
       </View>

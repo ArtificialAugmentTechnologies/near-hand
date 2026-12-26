@@ -32,7 +32,7 @@ export function Stepper({
   return (
     <View className="gap-1.5">
       <View
-        className={`flex-row items-center gap-2 rounded-sm border bg-surface p-2 pl-4 ${
+        className={`flex-row items-center gap-2 rounded-sm border bg-glass p-2 pl-4 ${
           error ? 'border-error' : 'border-borderStrong'
         }`}
       >

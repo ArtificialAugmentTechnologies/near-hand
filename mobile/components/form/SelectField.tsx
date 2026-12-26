@@ -30,7 +30,7 @@ export function SelectField<T extends FieldValues>({
           setOpen(true);
         }}
         accessibilityLabel={`${label}, ${current?.label ?? placeholder}`}
-        className={`min-h-[52px] flex-row items-center justify-between gap-2 rounded-sm border bg-surface px-4 py-3 ${
+        className={`min-h-[52px] flex-row items-center justify-between gap-2 rounded-sm border bg-glass px-4 py-3 ${
           error ? 'border-error' : 'border-borderStrong'
         }`}
       >

@@ -12,6 +12,7 @@ import {
   HeroGradient,
   Icon,
   type IconName,
+  IconOrb,
   PressableScale,
   Ring,
   Text,
@@ -19,7 +20,7 @@ import {
 import { useDateText } from '@/hooks/useDateText';
 import { useSession } from '@/store/session';
 import { useTheme } from '@/theme/ThemeProvider';
-import { onGradient, radii, spacing } from '@/theme/tokens';
+import { onGradient, radii, spacing, type Tone } from '@/theme/tokens';
 
 const onHero = { color: onGradient };
 
@@ -95,18 +96,19 @@ const HeroStat = ({ value = '–', label }: { value?: string; label: string }) =
 export function TodayCard({ ad: { job, candidates } }: { ad: JobAd }) {
   const { t } = useTranslation();
   const { hours } = useDateText();
-  const { colors } = useTheme();
+  const { tones } = useTheme();
+  const ink = { color: tones.mint.ink };
   const staff = candidates.filter(({ status }) => status === 'confirmed' || status === 'completed');
   const arrived = staff.filter(({ checkedInAt }) => checkedInAt).length;
 
   return (
-    <Card stripe={colors.success}>
+    <Card tone="mint">
       <View className="gap-4">
         <View className="gap-1">
-          <Text variant="caption" color="successText">
+          <Text variant="label" style={ink}>
             {t('dashboard.todaysShift')}
           </Text>
-          <Text variant="h3" tabular>
+          <Text variant="h3" tabular style={ink}>
             {hours(job)}
           </Text>
         </View>
@@ -142,29 +144,28 @@ export const unpaid = ({ candidates }: JobAd) =>
 
 export function PayCard({ ad }: { ad: JobAd }) {
   const { t } = useTranslation();
-  const { colors } = useTheme();
+  const { tones } = useTheme();
+  const ink = { color: tones.butter.ink };
   const { day } = useDateText();
   const due = unpaid(ad);
   const label = t('pay.due', { number: due.length, amount: formatRupees(billFor(due).total) });
   return (
     <Card
-      stripe={colors.accent}
+      tone="butter"
       accessibilityLabel={label}
       onPress={() => router.push({ pathname: '/business/pay/[id]', params: { id: ad.job.id } })}
     >
       <View className="flex-row items-center gap-3">
-        <View className="h-12 w-12 items-center justify-center rounded-full bg-accentSoft">
-          <Icon name="wallet" size={24} color="accentText" />
-        </View>
+        <IconOrb icon="wallet" tone="butter" size={52} />
         <View className="flex-1 gap-0.5">
-          <Text variant="bodyStrong" tabular>
+          <Text variant="bodyStrong" tabular style={ink}>
             {label}
           </Text>
-          <Text variant="caption" color="textSecondary">
+          <Text variant="label" style={ink}>
             {t('pay.shiftOn', { day: day(ad.job.date) })}
           </Text>
         </View>
-        <Icon name="chevronRight" color="textSecondary" />
+        <Icon name="chevronRight" tint={tones.butter.ink} />
       </View>
     </Card>
   );
@@ -174,16 +175,24 @@ interface ShortcutProps {
   icon: IconName;
   label: string;
   onPress: () => void;
+  tone: Tone;
 }
 
-export const Shortcut = ({ icon, label, onPress }: ShortcutProps) => (
-  <PressableScale
-    onPress={onPress}
-    accessibilityLabel={label}
-    containerStyle={{ flex: 1 }}
-    className="min-h-[92px] justify-between gap-2 rounded-lg border border-border bg-surface p-4"
-  >
-    <Icon name={icon} size={24} color="primaryText" />
-    <Text variant="bodyStrong">{label}</Text>
-  </PressableScale>
-);
+/** A pastel tile with a glossy icon, in the style of the service tiles. */
+export function Shortcut({ icon, label, onPress, tone }: ShortcutProps) {
+  const { tones } = useTheme();
+  return (
+    <PressableScale
+      onPress={onPress}
+      accessibilityLabel={label}
+      containerStyle={{ flex: 1 }}
+      className="min-h-[120px] justify-between gap-3 overflow-hidden rounded-lg p-4"
+      style={{ backgroundColor: tones[tone].bg }}
+    >
+      <IconOrb icon={icon} tone={tone} size={48} />
+      <Text variant="bodyStrong" style={{ color: tones[tone].ink }}>
+        {label}
+      </Text>
+    </PressableScale>
+  );
+}

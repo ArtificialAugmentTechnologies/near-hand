@@ -320,7 +320,7 @@ function Detail({ job }: { job: JobListing }) {
 
 function Tile({ icon, value, label }: { icon: IconName; value: string; label: string }) {
   return (
-    <View className="flex-1 items-center gap-1 rounded-lg border border-border bg-surface px-2 py-4">
+    <View className="flex-1 items-center gap-1 rounded-lg border border-glassEdge bg-glass px-2 py-4">
       <Icon name={icon} size={22} color="primaryText" />
       <Text variant="bodyStrong" align="center" tabular>
         {value}

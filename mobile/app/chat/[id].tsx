@@ -172,7 +172,7 @@ function Composer({ conversationId }: { conversationId: string }) {
         borderColor: glass.edge,
       }}
     >
-      <View className="min-h-[48px] flex-1 justify-center rounded-lg border border-borderStrong bg-surface px-4">
+      <View className="min-h-[48px] flex-1 justify-center rounded-lg border border-glassEdge bg-glass px-4">
         <TextInput
           value={text}
           onChangeText={setText}

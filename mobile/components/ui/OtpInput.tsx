@@ -52,7 +52,7 @@ export function OtpInput({
             return (
               <View
                 key={index}
-                className={`h-14 flex-1 items-center justify-center rounded-sm border bg-surface ${border}`}
+                className={`h-14 flex-1 items-center justify-center rounded-sm border bg-glass ${border}`}
               >
                 <Text variant="h2" tabular accessibilityRole="none">
                   {value[index] ?? ''}

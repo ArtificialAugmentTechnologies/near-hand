@@ -25,7 +25,7 @@ export function Input({ label, hint, error, icon, prefix, onFocus, onBlur, ...re
     <View className="gap-1.5">
       <Text variant="label">{label}</Text>
       <View
-        className={`min-h-[52px] flex-row items-center gap-2 rounded-sm border bg-surface px-4 ${border}`}
+        className={`min-h-[52px] flex-row items-center gap-2 rounded-sm border bg-glass px-4 ${border}`}
       >
         {icon && <Icon name={icon} color="textSecondary" />}
         {prefix && <Text color="textSecondary">{prefix}</Text>}

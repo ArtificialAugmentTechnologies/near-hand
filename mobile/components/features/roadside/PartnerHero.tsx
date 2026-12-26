@@ -22,7 +22,6 @@ import { onGradient, radii, spacing } from '@/theme/tokens';
 const onHero = { color: onGradient };
 /** Darkens rather than lightens, so white text on top stays readable. */
 const SHADE = 'rgba(15, 18, 34, 0.14)';
-const OVERLAP = 36;
 
 export function PartnerHero({ summary }: { summary?: PartnerSummary }) {
   const { t } = useTranslation();
@@ -36,7 +35,7 @@ export function PartnerHero({ summary }: { summary?: PartnerSummary }) {
         style={{
           paddingTop: insets.top + spacing[5],
           paddingHorizontal: spacing[5],
-          paddingBottom: OVERLAP + spacing[5],
+          paddingBottom: spacing[6],
           borderBottomLeftRadius: radii.xl,
           borderBottomRightRadius: radii.xl,
           gap: spacing[5],
@@ -80,7 +79,7 @@ export function PartnerHero({ summary }: { summary?: PartnerSummary }) {
           />
         </PressableScale>
       </HeroGradient>
-      <View className="px-4" style={{ marginTop: -OVERLAP }}>
+      <View className="px-4 pt-5">
         <OnlineCard summary={summary} />
       </View>
     </View>
@@ -106,14 +105,17 @@ function Stat({ icon, value, label }: { icon: IconName; value?: string; label: s
 /** The switch a shop uses to start and stop taking call-outs. */
 function OnlineCard({ summary }: { summary?: PartnerSummary }) {
   const { t } = useTranslation();
-  const { shadows } = useTheme();
+  const { shadows, tones } = useTheme();
   const save = useSetOnline();
   const online = save.isPending ? save.variables : (summary?.online ?? false);
-  const style = { boxShadow: shadows.raised };
+  const style = { boxShadow: shadows.card };
+  // Online, the card turns into a mint tile, so the shop's state reads at a glance.
+  const live = online ? { backgroundColor: tones.mint.bg, borderColor: tones.mint.bg } : undefined;
+  const ink = online ? { color: tones.mint.ink } : undefined;
 
   if (summary && !summary.takesCallOuts) {
     return (
-      <View className="gap-3 rounded-lg border border-border bg-surface p-4" style={style}>
+      <View className="gap-3 rounded-lg border border-glassEdge bg-glass p-4" style={style}>
         <View className="flex-row items-center gap-3">
           <Icon name="shop" color="secondaryText" />
           <Text variant="bodyStrong" style={{ flex: 1 }}>
@@ -134,8 +136,8 @@ function OnlineCard({ summary }: { summary?: PartnerSummary }) {
 
   return (
     <View
-      className="flex-row items-center gap-3 rounded-lg border border-border bg-surface p-4"
-      style={style}
+      className="flex-row items-center gap-3 rounded-lg border border-glassEdge bg-glass p-4"
+      style={[style, live]}
     >
       <View
         className={`h-11 w-11 items-center justify-center rounded-full ${
@@ -145,8 +147,10 @@ function OnlineCard({ summary }: { summary?: PartnerSummary }) {
         <Icon name="power" color={online ? 'successText' : 'textSecondary'} />
       </View>
       <View className="flex-1">
-        <Text variant="bodyStrong">{t(online ? 'partner.online' : 'partner.offline')}</Text>
-        <Text variant="caption" color="textSecondary">
+        <Text variant="bodyStrong" style={ink}>
+          {t(online ? 'partner.online' : 'partner.offline')}
+        </Text>
+        <Text variant="caption" color="textSecondary" style={ink}>
           {t(online ? 'partner.onlineBody' : 'partner.offlineBody')}
         </Text>
       </View>

@@ -200,7 +200,7 @@ export default function WorkerProfile() {
 }
 
 const Fact = ({ value, label }: { value: string; label: string }) => (
-  <View className="flex-1 items-center gap-1 rounded-lg border border-border bg-surface px-2 py-4">
+  <View className="flex-1 items-center gap-1 rounded-lg border border-glassEdge bg-glass px-2 py-4">
     <Text variant="price" tabular>
       {value}
     </Text>

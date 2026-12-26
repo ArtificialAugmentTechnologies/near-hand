@@ -83,11 +83,13 @@ export default function Dashboard() {
         <View className="flex-row gap-3 px-4">
           <Shortcut
             icon="search"
+            tone="lilac"
             label={t('dashboard.findWorkers')}
             onPress={() => router.push('/business/talent')}
           />
           <Shortcut
             icon="sparkles"
+            tone="sky"
             label={t('plans.title')}
             onPress={() => router.push('/business/plans')}
           />

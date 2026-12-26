@@ -25,7 +25,7 @@ export function AreaPicker({ value, onChange }: AreaPickerProps) {
         onPress={() => setOpen(true)}
         accessibilityLabel={`${t('fields.locality')}, ${area}`}
         containerStyle={{ alignSelf: 'flex-start' }}
-        className="min-h-[44px] flex-row items-center gap-1.5 rounded-full border border-border bg-surface px-4"
+        className="min-h-[44px] flex-row items-center gap-1.5 rounded-full border border-glassEdge bg-glass px-4"
       >
         <Icon name="pin" size={16} color="secondaryText" />
         <Text variant="label">{t('shops.near', { area })}</Text>
