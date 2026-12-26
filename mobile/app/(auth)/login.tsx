@@ -1,11 +1,27 @@
 import { phoneSchema } from '@app/shared';
 import { useMutation } from '@tanstack/react-query';
 import { router } from 'expo-router';
-import { useState } from 'react';
-import { useTranslation } from 'react-i18next';
-import { Button, Input, Screen, showToast } from '@/components/ui';
+import { useState, type ReactNode } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
+import { View } from 'react-native';
+import { Button, Input, Screen, showToast, Text } from '@/components/ui';
 import { authApi } from '@/services/api';
 import { errorCode } from '@/services/errors';
+
+/** Trans fills in the children: the link words in the reader's language. */
+function LegalLink({ doc, children }: { doc: 'terms' | 'privacy'; children?: ReactNode }) {
+  return (
+    <Text
+      variant="caption"
+      color="primaryText"
+      accessibilityRole="link"
+      onPress={() => router.push({ pathname: '/legal/[doc]', params: { doc } })}
+      style={{ textDecorationLine: 'underline' }}
+    >
+      {children}
+    </Text>
+  );
+}
 
 export default function Login() {
   const { t } = useTranslation();
@@ -29,7 +45,18 @@ export default function Login() {
       title={t('login.title')}
       subtitle={t('login.subtitle')}
       footer={
-        <Button hero label={t('login.send')} onPress={submit} loading={requestOtp.isPending} />
+        <View className="gap-3">
+          <Button hero label={t('login.send')} onPress={submit} loading={requestOtp.isPending} />
+          <Text variant="caption" color="textSecondary" align="center">
+            <Trans
+              i18nKey="login.agree"
+              components={{
+                terms: <LegalLink doc="terms" />,
+                privacy: <LegalLink doc="privacy" />,
+              }}
+            />
+          </Text>
+        </View>
       }
     >
       <Input

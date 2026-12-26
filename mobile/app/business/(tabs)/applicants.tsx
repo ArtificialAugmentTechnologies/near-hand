@@ -8,7 +8,7 @@ import { waiting } from '@/components/features/business/AdCard';
 import { CandidateBoard } from '@/components/features/business/CandidateBoard';
 import { JobCardSkeleton } from '@/components/features/jobs/JobCard';
 import { useTabBarSpace } from '@/components/features/TabBar';
-import { Chip, EmptyState, ErrorState, Text, toIconName } from '@/components/ui';
+import { Chip, EmptyState, ErrorState, Page, Text, toIconName } from '@/components/ui';
 import { useAds } from '@/hooks/useBusiness';
 import { useDateText } from '@/hooks/useDateText';
 import { useLocale } from '@/i18n';
@@ -30,48 +30,50 @@ export default function Applicants() {
   if (ad && picked === null) setPicked(ad.job.id);
 
   return (
-    <ScrollView
-      className="flex-1 bg-background"
-      contentContainerStyle={{
-        paddingTop: insets.top + spacing[4],
-        paddingHorizontal: spacing[4],
-        paddingBottom: bottom,
-        gap: spacing[4],
-      }}
-    >
-      <Text variant="h1">{t('candidates.title')}</Text>
-      {isPending ? (
-        <>
-          <JobCardSkeleton />
-          <JobCardSkeleton />
-        </>
-      ) : error ? (
-        <ErrorState error={error} onRetry={() => void refetch()} />
-      ) : !ad ? (
-        <EmptyState
-          icon="people"
-          title={t('ads.emptyTitle')}
-          body={t('ads.emptyBody')}
-          actionLabel={t('ads.post')}
-          onAction={() => router.push('/business/post')}
-        />
-      ) : (
-        <>
-          <View className="flex-row flex-wrap gap-2">
-            {open.map(({ job }) => (
-              <Chip
-                key={job.id}
-                icon={toIconName(jobRoleById(job.roleId)?.icon ?? '')}
-                label={`${jobRoleById(job.roleId)?.name[locale]} · ${day(job.date)}`}
-                selected={job.id === ad.job.id}
-                onPress={() => setPicked(job.id)}
-              />
-            ))}
-          </View>
-          {/* Keyed, so filters and picks from one ad never carry over to another. */}
-          <CandidateBoard key={ad.job.id} ad={ad} />
-        </>
-      )}
-    </ScrollView>
+    <Page>
+      <ScrollView
+        className="flex-1"
+        contentContainerStyle={{
+          paddingTop: insets.top + spacing[4],
+          paddingHorizontal: spacing[4],
+          paddingBottom: bottom,
+          gap: spacing[4],
+        }}
+      >
+        <Text variant="h1">{t('candidates.title')}</Text>
+        {isPending ? (
+          <>
+            <JobCardSkeleton />
+            <JobCardSkeleton />
+          </>
+        ) : error ? (
+          <ErrorState error={error} onRetry={() => void refetch()} />
+        ) : !ad ? (
+          <EmptyState
+            icon="people"
+            title={t('ads.emptyTitle')}
+            body={t('ads.emptyBody')}
+            actionLabel={t('ads.post')}
+            onAction={() => router.push('/business/post')}
+          />
+        ) : (
+          <>
+            <View className="flex-row flex-wrap gap-2">
+              {open.map(({ job }) => (
+                <Chip
+                  key={job.id}
+                  icon={toIconName(jobRoleById(job.roleId)?.icon ?? '')}
+                  label={`${jobRoleById(job.roleId)?.name[locale]} · ${day(job.date)}`}
+                  selected={job.id === ad.job.id}
+                  onPress={() => setPicked(job.id)}
+                />
+              ))}
+            </View>
+            {/* Keyed, so filters and picks from one ad never carry over to another. */}
+            <CandidateBoard key={ad.job.id} ad={ad} />
+          </>
+        )}
+      </ScrollView>
+    </Page>
   );
 }

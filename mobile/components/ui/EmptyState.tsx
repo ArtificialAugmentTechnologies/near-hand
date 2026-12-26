@@ -3,7 +3,8 @@ import type { ReactNode } from 'react';
 import { View } from 'react-native';
 import { transition } from '@/theme/motion';
 import { Button } from './Button';
-import { Icon, type IconName } from './Icon';
+import type { IconName } from './Icon';
+import { IconOrb } from './IconOrb';
 import { Text } from './Text';
 
 interface EmptyStateProps {
@@ -32,8 +33,8 @@ export function EmptyState({
         transition={transition({ type: 'spring', damping: 14 })}
       >
         {illustration ?? (
-          <View className="mb-2 h-20 w-20 items-center justify-center rounded-full bg-primarySoft">
-            <Icon name={icon} size={36} color="primaryText" />
+          <View className="mb-3">
+            <IconOrb icon={icon} tone="lilac" size={84} />
           </View>
         )}
       </MotiView>

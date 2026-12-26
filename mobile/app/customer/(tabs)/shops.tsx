@@ -8,7 +8,7 @@ import { AreaPicker } from '@/components/features/roadside/AreaPicker';
 import { CityMap, type MapMarker } from '@/components/features/roadside/CityMap';
 import { ShopRow, ShopRowSkeleton } from '@/components/features/roadside/ShopRow';
 import { useTabBarSpace } from '@/components/features/TabBar';
-import { Appear, Chip, EmptyState, ErrorState, Text } from '@/components/ui';
+import { Appear, Backdrop, Chip, EmptyState, ErrorState, Text } from '@/components/ui';
 import { useShops } from '@/hooks/useCustomer';
 import { useSession } from '@/store/session';
 import { spacing } from '@/theme/tokens';
@@ -75,7 +75,8 @@ export default function Shops() {
   );
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingTop: insets.top + spacing[4] }}>
+    <View className="flex-1" style={{ paddingTop: insets.top + spacing[4] }}>
+      <Backdrop />
       <FlatList
         data={shown}
         keyExtractor={(shop) => shop.id}

@@ -1,8 +1,11 @@
 // Deep imports keep the other icons in the set out of the app bundle.
+import ArrowDownLeft from 'lucide-react-native/icons/arrow-down-left';
 import ArrowLeft from 'lucide-react-native/icons/arrow-left';
+import ArrowUpRight from 'lucide-react-native/icons/arrow-up-right';
 import Backpack from 'lucide-react-native/icons/backpack';
 import BadgeCheck from 'lucide-react-native/icons/badge-check';
 import Banknote from 'lucide-react-native/icons/banknote';
+import Bell from 'lucide-react-native/icons/bell';
 import Bike from 'lucide-react-native/icons/bike';
 import Bookmark from 'lucide-react-native/icons/bookmark';
 import BookmarkCheck from 'lucide-react-native/icons/bookmark-check';
@@ -18,9 +21,14 @@ import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import CircleAlert from 'lucide-react-native/icons/circle-alert';
 import CircleCheck from 'lucide-react-native/icons/circle-check';
 import CircleDot from 'lucide-react-native/icons/circle-dot';
+import CircleHelp from 'lucide-react-native/icons/circle-help';
 import CircleX from 'lucide-react-native/icons/circle-x';
 import Clock from 'lucide-react-native/icons/clock';
+import Copy from 'lucide-react-native/icons/copy';
+import FileText from 'lucide-react-native/icons/file-text';
+import Gift from 'lucide-react-native/icons/gift';
 import HandPlatter from 'lucide-react-native/icons/hand-platter';
+import Headset from 'lucide-react-native/icons/headset';
 import Heart from 'lucide-react-native/icons/heart';
 import History from 'lucide-react-native/icons/history';
 import Hourglass from 'lucide-react-native/icons/hourglass';
@@ -50,7 +58,10 @@ import Receipt from 'lucide-react-native/icons/receipt';
 import Repeat from 'lucide-react-native/icons/repeat';
 import Search from 'lucide-react-native/icons/search';
 import SearchX from 'lucide-react-native/icons/search-x';
+import SendHorizontal from 'lucide-react-native/icons/send-horizontal';
+import Settings from 'lucide-react-native/icons/settings';
 import Share2 from 'lucide-react-native/icons/share-2';
+import ShieldCheck from 'lucide-react-native/icons/shield-check';
 import Shirt from 'lucide-react-native/icons/shirt';
 import SlidersHorizontal from 'lucide-react-native/icons/sliders-horizontal';
 import Smartphone from 'lucide-react-native/icons/smartphone';
@@ -61,11 +72,13 @@ import Store from 'lucide-react-native/icons/store';
 import Sunrise from 'lucide-react-native/icons/sunrise';
 import Sunset from 'lucide-react-native/icons/sunset';
 import Timer from 'lucide-react-native/icons/timer';
+import Trash2 from 'lucide-react-native/icons/trash-2';
 import Truck from 'lucide-react-native/icons/truck';
 import UserRound from 'lucide-react-native/icons/user-round';
 import UsersRound from 'lucide-react-native/icons/users-round';
 import Utensils from 'lucide-react-native/icons/utensils';
 import Wallet from 'lucide-react-native/icons/wallet';
+import WifiOff from 'lucide-react-native/icons/wifi-off';
 import Wind from 'lucide-react-native/icons/wind';
 import Wrench from 'lucide-react-native/icons/wrench';
 import X from 'lucide-react-native/icons/x';
@@ -79,6 +92,7 @@ const icons = {
   alert: CircleAlert,
   back: ArrowLeft,
   bag: Backpack,
+  bell: Bell,
   bike: Bike,
   billing: Receipt,
   bookmark: Bookmark,
@@ -95,14 +109,21 @@ const icons = {
   clock: Clock,
   close: X,
   cooking: ChefHat,
+  copy: Copy,
   delivery: Truck,
   directions: Navigation,
+  document: FileText,
   dress: Shirt,
   evening: Sunset,
   festival: PartyPopper,
   filters: SlidersHorizontal,
+  gift: Gift,
   heart: Heart,
+  help: CircleHelp,
   history: History,
+  incoming: ArrowDownLeft,
+  offline: WifiOff,
+  outgoing: ArrowUpRight,
   home: House,
   hourglass: Hourglass,
   idCard: IdCard,
@@ -131,15 +152,20 @@ const icons = {
   rejected: CircleX,
   rupee: IndianRupee,
   search: Search,
+  send: SendHorizontal,
   serving: HandPlatter,
+  settings: Settings,
   share: Share2,
+  shield: ShieldCheck,
   shop: Store,
+  support: Headset,
   sparkles: Sparkles,
   star: Star,
   success: CircleCheck,
   swap: Repeat,
   sweets: Candy,
   timer: Timer,
+  trash: Trash2,
   travel: Bus,
   tyre: CircleDot,
   verified: BadgeCheck,

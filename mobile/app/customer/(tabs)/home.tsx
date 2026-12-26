@@ -10,7 +10,7 @@ import { CustomerHero } from '@/components/features/roadside/CustomerHero';
 import { lowestPrice, ServiceTile } from '@/components/features/roadside/ServiceParts';
 import { ShopRow, ShopRowSkeleton } from '@/components/features/roadside/ShopRow';
 import { useTabBarSpace } from '@/components/features/TabBar';
-import { Appear, Button, ErrorState, Text } from '@/components/ui';
+import { Appear, Button, ErrorState, Page, Text } from '@/components/ui';
 import { useActiveRequest, useShops } from '@/hooks/useCustomer';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/tokens';
@@ -36,11 +36,11 @@ export default function CustomerHome() {
   };
 
   return (
-    <>
+    <Page>
       {/* White clock and battery only while the indigo header is behind them. */}
       {focused && overHero && <StatusBar style="light" />}
       <ScrollView
-        className="flex-1 bg-background"
+        className="flex-1"
         contentContainerStyle={{ paddingBottom: bottom, gap: spacing[6] }}
         showsVerticalScrollIndicator={false}
         onScroll={({ nativeEvent }) => setOverHero(nativeEvent.contentOffset.y < HERO_VISIBLE)}
@@ -111,6 +111,6 @@ export default function CustomerHome() {
           )}
         </View>
       </ScrollView>
-    </>
+    </Page>
   );
 }

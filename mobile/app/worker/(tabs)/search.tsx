@@ -8,6 +8,7 @@ import { JobCard, JobCardSkeleton } from '@/components/features/jobs/JobCard';
 import { useTabBarSpace } from '@/components/features/TabBar';
 import {
   Appear,
+  Backdrop,
   EmptyState,
   ErrorState,
   Icon,
@@ -40,7 +41,8 @@ export default function Search() {
   const total = jobs.data?.pages[0]?.total;
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingTop: insets.top + spacing[3] }}>
+    <View className="flex-1" style={{ paddingTop: insets.top + spacing[3] }}>
+      <Backdrop />
       <View className="gap-3 px-4 pb-3">
         <View className="flex-row items-end gap-2">
           <View className="flex-1">

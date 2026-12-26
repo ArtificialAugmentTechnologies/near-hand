@@ -1,6 +1,6 @@
 # Build plan
 
-**Status: Phases 1 to 5 are built. Phases 1 to 4 pass their checks in the browser. Phase 5 passes its typecheck, lint and screen tests, and its web build loads, but it has not yet been clicked through in a browser. None has been run on an Android phone yet.**
+**Status: Phases 1 to 6 are built. All pass typecheck, lint and tests, and their screens have been checked in the browser at phone size in both themes. None has been run on an Android phone yet.**
 
 ## Phases
 
@@ -9,7 +9,7 @@
 - [x] **3. Gig jobs, worker**: home feed, search and filters, job detail, apply, applications, invitations, check-in/out
 - [x] **4. Gig jobs, business**: dashboard, post-job wizard, applicants, talent search, shifts and attendance, ratings
 - [x] **5. Puncture service**: request flow, map and simulated tracking, nearby shops, partner screens
-- [ ] **6. Shared and polish**: chat, notifications, wallet, reviews, settings, plans, referral, offline states, animation and accessibility passes, EAS config, Play Store docs
+- [x] **6. Shared and polish**: premium restyle (pastel day, night glass), chat, notifications, wallet, reviews, settings, help, terms and privacy, delete account, referral, offline banner, EAS config, Play Store docs
 - [ ] **7. Backend**: Node API, Drizzle on Neon, seed, OTP and JWT auth, Socket.io, Swagger, then switch screens off mock data. *Needs the Neon `DATABASE_URL`.*
 - [ ] **8. Admin panel**: outline first, build on request
 
@@ -69,20 +69,31 @@ docs/               Play Store checklist and data safety (Phase 6)
 - **A shop with a 0 km radius is counter-only**: it is listed in nearby shops but gets no call-outs.
 - **Phone numbers are never shown** to the other side. Calling through the app comes with the backend.
 - **Moti 0.30** works but its types don't match React Native 0.88, so transitions go through `theme/motion.ts`.
+- **Two looks, following the phone:** "pastel day" (soft lilac background, white glass cards) and "night glass" (deep indigo with a faint star field). Both sit on a drawn backdrop of soft colour glows (`components/ui/Backdrop.tsx`), set per theme in `theme/tokens.ts`.
+- **Glass without real blur.** Cards and the tab bar use a translucent fill, a light edge and a sheen instead of a live blur, which is slow on low-cost phones. The tab bar is opaque so text never shows through it.
+- **Icons sit in glossy "clay" orbs** (`IconOrb`) in six pastel tones. A test checks every tone's text and icon contrast.
+- **Chat, notifications, wallet and reviews are demo data** per role. The other side answers a chat message after a few seconds, and the reply raises a notification. Wallet withdrawals and top-ups change the balance but move no money, and the screen says so.
+- **Alert choices are saved on the phone** until push notifications exist (Phase 7).
+- **Terms and privacy are an English draft** (`mobile/content/legal.ts`), marked as a draft in the app, open without signing in, and linked from the login screen.
+- **Deleting an account removes everything stored for that number** on the phone. With the backend it will also delete the server copy.
+- **The offline banner** listens to the network and pauses data refreshes until the phone is back online.
+- **Builds run on demo data in every EAS profile**, because the app refuses to start without the mock until the real API exists.
 
 ## Deferred
 
 - Lottie: used for the success screen. Onboarding and empty states use animated icons until final artwork exists.
 - Real maps, GPS and a map pin for business, shop and rider locations: once a Maps API key is chosen. Profiles store an address and an area for now, and the app draws a plan of the areas.
-- Terms and Privacy links on the login screen: Phase 6, with those screens.
-- Calling or chatting with the mechanic: Phase 6 (chat) and Phase 7 (calls).
-- Invoice as a PDF: Phase 6. It is a screen for now.
+- Calling the mechanic: Phase 7. Chat works, on demo data.
+- Invoice as a PDF: after Phase 7. It is a screen for now.
 - Plan limits and boost charges are shown but not enforced: they need real payments.
+- Real payments, withdrawals to a bank and wallet top-ups: Phase 7, with a licensed payment provider.
+- Push notifications: Phase 7. The notification list and alert choices are ready for them.
 - Automatic SMS reading is wired in the code field but can only be tested once real SMS is sent (Phase 7).
-- Glass blur on sheets and the tab bar: Phase 6. It can be slow on low-cost phones, so it needs testing on one first. The tab bar floats on a solid surface for now.
-- Shared-element transition from job card to job page: Phase 6, with the animation pass.
-- Chat tab: an empty state until Phase 6.
-- A shared job link opened while signed out goes to login, then Home rather than the job: Phase 6.
+- Real glass blur on sheets: only if it runs smoothly on a low-cost phone.
+- Shared-element transition from job card to job page: Reanimated's version is still experimental, so it waits until it can be tried on a phone.
+- A shared job link opened while signed out goes to login, then Home rather than the job.
+- A web page for account deletion requests, which Play requires: Phase 7.
+- Screen-reader pass on a real phone with TalkBack. Buttons and links have roles and labels, but it has not been tried with TalkBack.
 
 ## Before launch
 
@@ -94,3 +105,5 @@ docs/               Play Store checklist and data safety (Phase 6)
 - [ ] Have native speakers review the Tamil, Telugu and Hindi text.
 - [ ] Get legal advice before storing Aadhaar images: Indian law restricts how they may be collected and kept. Masked Aadhaar or another ID may be safer.
 - [ ] Replace the placeholder logo in `mobile/assets/brand/`.
+- [ ] Have a lawyer review the terms and privacy policy, then publish them on a web page. Translate them once reviewed.
+- [ ] Work through `docs/play-store.md` and `docs/data-safety.md`.

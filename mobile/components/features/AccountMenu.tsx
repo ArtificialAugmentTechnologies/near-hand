@@ -1,43 +1,62 @@
-import { LOCALE_NAMES, LOCALES } from '@app/shared';
 import { router } from 'expo-router';
-import { useState, type ReactNode } from 'react';
+import type { ReactNode } from 'react';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
-import { BottomSheet, Button, Chip, SegmentedControl } from '@/components/ui';
-import { useLocale } from '@/i18n';
+import { Button } from '@/components/ui';
+import { useUnreadCount } from '@/hooks/useAccount';
 import { useSession } from '@/store/session';
-import { useSettings } from '@/store/settings';
+import { useTheme } from '@/theme/ThemeProvider';
 import { MenuRow } from './MenuRow';
 
-export const MenuGroup = ({ children }: { children: ReactNode }) => (
-  <View className="overflow-hidden rounded-lg border border-border bg-surface py-1">
-    {children}
-  </View>
-);
+export function MenuGroup({ children }: { children: ReactNode }) {
+  const { glass, shadows } = useTheme();
+  return (
+    <View
+      className="overflow-hidden rounded-lg py-1"
+      style={{
+        backgroundColor: glass.fill,
+        borderWidth: 1,
+        borderColor: glass.edge,
+        boxShadow: shadows.card,
+      }}
+    >
+      {children}
+    </View>
+  );
+}
 
 /** The part of a profile tab that is the same for every role. */
 export function AccountMenu() {
   const { t } = useTranslation();
-  const locale = useLocale();
+  const unread = useUnreadCount();
+  const role = useSession((state) => state.activeRole);
   const signOut = useSession((state) => state.signOut);
-  const { themeMode, setThemeMode, setLanguage } = useSettings();
-  const [sheet, setSheet] = useState<'language' | 'theme' | null>(null);
+  // Workers and businesses have a Chat tab; riders and shops reach messages from here.
+  const messagesHere = role === 'customer' || role === 'partner';
 
   return (
     <>
       <MenuGroup>
         <MenuRow
-          icon="languages"
-          label={t('profile.language')}
-          value={LOCALE_NAMES[locale]}
-          onPress={() => setSheet('language')}
+          icon="bell"
+          label={t('notify.title')}
+          value={unread ? t('notify.unread', { count: unread }) : undefined}
+          onPress={() => router.push('/notifications')}
         />
+        {messagesHere && (
+          <MenuRow icon="chat" label={t('chat.title')} onPress={() => router.push('/messages')} />
+        )}
+        <MenuRow icon="wallet" label={t('wallet.title')} onPress={() => router.push('/wallet')} />
+        <MenuRow icon="star" label={t('reviews.title')} onPress={() => router.push('/reviews')} />
+        <MenuRow icon="gift" label={t('referral.title')} onPress={() => router.push('/referral')} />
+      </MenuGroup>
+      <MenuGroup>
         <MenuRow
-          icon="palette"
-          label={t('theme.title')}
-          value={t(`theme.${themeMode}`)}
-          onPress={() => setSheet('theme')}
+          icon="settings"
+          label={t('settings.title')}
+          onPress={() => router.push('/settings')}
         />
+        <MenuRow icon="help" label={t('help.title')} onPress={() => router.push('/help')} />
         <MenuRow icon="swap" label={t('home.switchRole')} onPress={() => router.push('/role')} />
       </MenuGroup>
       <Button
@@ -46,34 +65,6 @@ export function AccountMenu() {
         label={t('home.logout')}
         onPress={() => void signOut().then(() => router.replace('/'))}
       />
-
-      <BottomSheet
-        open={sheet === 'language'}
-        onClose={() => setSheet(null)}
-        title={t('profile.language')}
-      >
-        <View className="flex-row flex-wrap gap-2">
-          {LOCALES.map((code) => (
-            <Chip
-              key={code}
-              label={LOCALE_NAMES[code]}
-              selected={code === locale}
-              onPress={() => setLanguage(code)}
-            />
-          ))}
-        </View>
-      </BottomSheet>
-      <BottomSheet open={sheet === 'theme'} onClose={() => setSheet(null)} title={t('theme.title')}>
-        <SegmentedControl
-          accessibilityLabel={t('theme.title')}
-          value={themeMode}
-          onChange={setThemeMode}
-          options={(['system', 'light', 'dark'] as const).map((value) => ({
-            value,
-            label: t(`theme.${value}`),
-          }))}
-        />
-      </BottomSheet>
     </>
   );
 }

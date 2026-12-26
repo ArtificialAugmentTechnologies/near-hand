@@ -1,5 +1,6 @@
 export * from './Appear';
 export * from './Avatar';
+export * from './Backdrop';
 export * from './Badge';
 export * from './BottomSheet';
 export * from './Button';
@@ -8,8 +9,10 @@ export * from './Chip';
 export * from './DistanceTag';
 export * from './EmptyState';
 export * from './ErrorState';
+export * from './HeroGradient';
 export * from './Icon';
 export * from './IconButton';
+export * from './IconOrb';
 export * from './InfoRow';
 export * from './Input';
 export * from './OtpInput';

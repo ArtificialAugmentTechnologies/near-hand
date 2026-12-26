@@ -1,14 +1,14 @@
 import { localityById } from '@app/shared';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Avatar, Icon, PressableScale, Text } from '@/components/ui';
+import { NotificationBell } from '@/components/features/account/NotificationBell';
+import { Avatar, HeroGradient, Icon, PressableScale, Text } from '@/components/ui';
 import { useLocale } from '@/i18n';
 import { useSession } from '@/store/session';
 import { useTheme } from '@/theme/ThemeProvider';
-import { onGradient, radii, spacing } from '@/theme/tokens';
+import { onGradient, onGradientPill, radii, spacing } from '@/theme/tokens';
 
 const onHero = { color: onGradient };
 
@@ -17,15 +17,12 @@ export function CustomerHero({ busy }: { busy: boolean }) {
   const { t } = useTranslation();
   const locale = useLocale();
   const insets = useSafeAreaInsets();
-  const { textGradient, shadows } = useTheme();
+  const { shadows } = useTheme();
   const profile = useSession((state) => state.user?.profiles.customer);
   const area = profile && localityById(profile.localityId)?.name[locale];
 
   return (
-    <LinearGradient
-      colors={textGradient}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
+    <HeroGradient
       style={{
         paddingTop: insets.top + spacing[5],
         paddingHorizontal: spacing[5],
@@ -45,6 +42,7 @@ export function CustomerHero({ busy }: { busy: boolean }) {
             </Text>
           </View>
         </View>
+        <NotificationBell />
         <PressableScale
           onPress={() => router.navigate('/customer/profile')}
           accessibilityLabel={t('tabs.profile')}
@@ -63,14 +61,15 @@ export function CustomerHero({ busy }: { busy: boolean }) {
           onPress={() => router.push('/customer/request')}
           accessibilityLabel={t('customer.getHelp')}
           containerStyle={{ boxShadow: shadows.raised, borderRadius: radii.md }}
-          className="min-h-[56px] flex-row items-center justify-center gap-2 rounded-md bg-surface px-5"
+          className="min-h-[56px] flex-row items-center justify-center gap-2 rounded-md px-5"
+          style={{ backgroundColor: onGradient }}
         >
-          <Icon name="wrench" color="primaryText" />
-          <Text variant="button" color="primaryText">
+          <Icon name="wrench" tint={onGradientPill} />
+          <Text variant="button" style={{ color: onGradientPill }}>
             {t('customer.getHelp')}
           </Text>
         </PressableScale>
       )}
-    </LinearGradient>
+    </HeroGradient>
   );
 }

@@ -10,7 +10,7 @@ import { JobRow } from '@/components/features/roadside/JobRow';
 import { PartnerHero } from '@/components/features/roadside/PartnerHero';
 import { ShopRowSkeleton } from '@/components/features/roadside/ShopRow';
 import { useTabBarSpace } from '@/components/features/TabBar';
-import { Appear, EmptyState, ErrorState, Text } from '@/components/ui';
+import { Appear, EmptyState, ErrorState, Page, Text } from '@/components/ui';
 import { USE_MOCK_API } from '@/config/app';
 import { usePartnerJobs, usePartnerSummary } from '@/hooks/usePartner';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -50,10 +50,10 @@ export default function Requests() {
   };
 
   return (
-    <>
+    <Page>
       {focused && overHero && <StatusBar style="light" />}
       <ScrollView
-        className="flex-1 bg-background"
+        className="flex-1"
         contentContainerStyle={{ paddingBottom: bottom, gap: spacing[6] }}
         showsVerticalScrollIndicator={false}
         onScroll={({ nativeEvent }) => setOverHero(nativeEvent.contentOffset.y < HERO_VISIBLE)}
@@ -122,6 +122,6 @@ export default function Requests() {
           )}
         </View>
       </ScrollView>
-    </>
+    </Page>
   );
 }

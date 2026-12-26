@@ -31,3 +31,10 @@ npm test
 | Job templates, plans and prices | `shared/src/hiring.ts` |
 | Demo jobs, businesses, workers, tyre shops and riders | `shared/src/seed/` |
 | Logo and icons (placeholders for now) | `mobile/assets/brand/` |
+| Background glows, glass and icon tones | `mobile/theme/tokens.ts` (`backdrops`, `glass`, `tones`) |
+| Terms and privacy text (draft) | `mobile/content/legal.ts` |
+| Android build profiles | `mobile/eas.json` |
+
+## Release
+
+See [docs/play-store.md](docs/play-store.md) for the Play Store checklist and [docs/data-safety.md](docs/data-safety.md) for the data safety answers.

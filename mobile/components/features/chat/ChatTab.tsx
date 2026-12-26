@@ -1,12 +1,18 @@
 import { useTranslation } from 'react-i18next';
-import { EmptyState, Screen } from '@/components/ui';
+import { View } from 'react-native';
+import { ChatList } from '@/components/features/account/ChatList';
+import { useTabBarSpace } from '@/components/features/TabBar';
+import { Screen } from '@/components/ui';
 
-/** Chat itself arrives in Phase 6. */
+/** The chat tab for workers and businesses; riders and shops reach the same list from Profile. */
 export function ChatTab() {
   const { t } = useTranslation();
+  const bottom = useTabBarSpace();
   return (
-    <Screen title={t('tabs.chat')}>
-      <EmptyState icon="chat" title={t('chat.emptyTitle')} body={t('chat.emptyBody')} />
+    <Screen title={t('chat.title')} subtitle={t('chat.subtitle')}>
+      <View style={{ paddingBottom: bottom }}>
+        <ChatList />
+      </View>
     </Screen>
   );
 }

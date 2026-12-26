@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { JobRow } from '@/components/features/roadside/JobRow';
 import { ShopRowSkeleton } from '@/components/features/roadside/ShopRow';
 import { useTabBarSpace } from '@/components/features/TabBar';
-import { Appear, Card, EmptyState, ErrorState, RatingStars, Text } from '@/components/ui';
+import { Appear, Backdrop, Card, EmptyState, ErrorState, RatingStars, Text } from '@/components/ui';
 import { usePartnerJobs, usePartnerSummary } from '@/hooks/usePartner';
 import { spacing } from '@/theme/tokens';
 
@@ -46,7 +46,8 @@ export default function PartnerEarnings() {
   );
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingTop: insets.top + spacing[4] }}>
+    <View className="flex-1" style={{ paddingTop: insets.top + spacing[4] }}>
+      <Backdrop />
       <FlatList
         data={done}
         keyExtractor={(job) => job.id}

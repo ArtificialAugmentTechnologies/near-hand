@@ -24,6 +24,7 @@ export const API_ERROR_CODES = [
   'invite_expired',
   'no_mechanic',
   'request_expired',
+  'low_balance',
   'not_allowed',
   'not_found',
   'network',

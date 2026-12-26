@@ -3,10 +3,13 @@ import { createContext, useContext, useMemo, type ReactNode } from 'react';
 import { useColorScheme, View } from 'react-native';
 import { useSettings } from '@/store/settings';
 import {
+  backdrops,
   decorGradients,
+  glass,
   palettes,
   shadows,
   textGradients,
+  tones,
   type Palette,
   type Scheme,
 } from './tokens';
@@ -30,6 +33,9 @@ const buildTheme = (scheme: Scheme) => ({
   decorGradient: decorGradients[scheme],
   textGradient: textGradients[scheme],
   shadows: shadows[scheme],
+  backdrop: backdrops[scheme],
+  glass: glass[scheme],
+  tones: tones[scheme],
 });
 export type Theme = ReturnType<typeof buildTheme>;
 

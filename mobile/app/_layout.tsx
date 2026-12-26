@@ -11,6 +11,7 @@ import { useCallback, useEffect, useState, useSyncExternalStore } from 'react';
 import { GestureHandlerRootView } from 'react-native-gesture-handler';
 import { SafeAreaProvider } from 'react-native-safe-area-context';
 import { AnimatedSplash } from '@/components/features/AnimatedSplash';
+import { OfflineBanner } from '@/components/features/OfflineBanner';
 import { ToastHost } from '@/components/ui';
 import { useSession } from '@/store/session';
 import { useSettings } from '@/store/settings';
@@ -48,6 +49,7 @@ export default function RootLayout() {
           <QueryClientProvider client={queryClient}>
             <BottomSheetModalProvider>
               <Navigator />
+              <OfflineBanner />
               <ToastHost />
             </BottomSheetModalProvider>
           </QueryClientProvider>
@@ -78,12 +80,23 @@ function Navigator() {
         }}
       >
         <Stack.Screen name="index" />
+        {/* Readable before signing in, e.g. from the login screen. */}
+        <Stack.Screen name="legal/[doc]" />
+        <Stack.Screen name="help" />
         <Stack.Protected guard={!signedIn}>
           <Stack.Screen name="(auth)" />
         </Stack.Protected>
         <Stack.Protected guard={signedIn}>
           <Stack.Screen name="(setup)" />
           <Stack.Screen name="job/[id]" />
+          <Stack.Screen name="messages" />
+          <Stack.Screen name="chat/[id]" />
+          <Stack.Screen name="notifications" />
+          <Stack.Screen name="wallet" />
+          <Stack.Screen name="reviews" />
+          <Stack.Screen name="referral" />
+          <Stack.Screen name="settings" />
+          <Stack.Screen name="delete-account" />
         </Stack.Protected>
         <Stack.Protected guard={signedIn && activeRole === 'worker'}>
           <Stack.Screen name="worker" />

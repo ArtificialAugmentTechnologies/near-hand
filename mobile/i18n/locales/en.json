@@ -118,7 +118,8 @@
     "title": "Enter your mobile number",
     "subtitle": "We'll send you a code to sign in.",
     "phone": "Mobile number",
-    "send": "Send code"
+    "send": "Send code",
+    "agree": "By continuing, you agree to the <terms>Terms of service</terms> and <privacy>Privacy policy</privacy>."
   },
   "apiErrors": {
     "otp_invalid": "That code is not right. Try again.",
@@ -130,7 +131,8 @@
     "not_allowed": "That can't be done right now.",
     "not_found": "We couldn't find that. It may have been removed.",
     "no_mechanic": "No mechanic can come to you right now. Try a nearby shop.",
-    "request_expired": "This request has already gone to another shop."
+    "request_expired": "This request has already gone to another shop.",
+    "low_balance": "Not enough balance for that."
   },
   "roles": {
     "title": "What do you want to do?",
@@ -307,7 +309,11 @@
     "today": "Today",
     "tomorrow": "Tomorrow",
     "minutes": "{{minutes}} min",
-    "hoursMinutes": "{{hours}} h {{minutes}} min"
+    "hoursMinutes": "{{hours}} h {{minutes}} min",
+    "justNow": "Just now",
+    "minutesAgo": "{{minutes}} min ago",
+    "hoursAgo": "{{hours}} h ago",
+    "yesterday": "Yesterday"
   },
   "match": {
     "skills": "Matches your skills",
@@ -481,7 +487,20 @@
   },
   "chat": {
     "emptyTitle": "No messages yet",
-    "emptyBody": "When a business confirms you, you can message them here."
+    "emptyBody": "Your chats with businesses, shops and our help desk show up here.",
+    "title": "Messages",
+    "subtitle": "Chats with the people you work with",
+    "you": "You: {{text}}",
+    "support": "NearHand help desk",
+    "placeholder": "Write a message",
+    "send": "Send message",
+    "kind": {
+      "business": "Business",
+      "worker": "Worker",
+      "shop": "Tyre shop",
+      "rider": "Rider",
+      "support": "Usually replies in a few hours"
+    }
   },
   "profile": {
     "language": "Language",
@@ -798,5 +817,139 @@
     "collect": "Record payment",
     "howPaid": "How did they pay?",
     "settled": "Payment recorded"
+  },
+  "offline": {
+    "banner": "You're offline. Showing saved information."
+  },
+  "notify": {
+    "title": "Notifications",
+    "markAll": "Mark all as read",
+    "unread": "{{count}} unread",
+    "new": "New",
+    "empty": "You're all caught up",
+    "emptyBody": "We'll let you know about jobs, payments and messages here.",
+    "today": "Today",
+    "yesterday": "Yesterday",
+    "earlier": "Earlier",
+    "invite": "{{business}} invited you to a shift",
+    "shiftToday": "Your {{role}} shift starts at {{time}} today",
+    "paid": "{{business}} paid you {{amount}}",
+    "reviewed": "{{name}} gave you {{stars}} stars",
+    "welcome": "Welcome to NearHand! Finish your profile to get started.",
+    "applicants": "{{count}} new applicants for {{role}}",
+    "confirmed": "{{name}} confirmed for tonight's shift",
+    "payDue": "{{amount}} is due to your staff",
+    "requestDone": "{{shop}} fixed your tyre. Rate the visit.",
+    "offer": "Invite a friend and you both get {{amount}}",
+    "busyArea": "Many riders need help near {{area}} right now",
+    "paidOut": "{{amount}} was sent to your bank",
+    "newMessage": "New message from {{name}}"
+  },
+  "wallet": {
+    "title": "Wallet",
+    "balance": "Available balance",
+    "withdraw": "Withdraw",
+    "topUp": "Add money",
+    "history": "History",
+    "empty": "No transactions yet",
+    "withdrawTitle": "Withdraw to your bank",
+    "withdrawBody": "Money reaches your UPI or bank account within a day.",
+    "amountAll": "All ({{amount}})",
+    "withdrawAmount": "Withdraw {{amount}}",
+    "withdrawn": "{{amount}} is on its way to your bank",
+    "minimum": "You can withdraw once you have {{amount}}.",
+    "topUpTitle": "Add money",
+    "topUpBody": "Pay from any UPI app. Choose an amount.",
+    "topUpAmount": "Add {{amount}}",
+    "added": "{{amount}} added to your wallet",
+    "demoNote": "Demo wallet: no real money moves until payments go live.",
+    "lines": {
+      "shiftPay": "Shift pay from {{business}}",
+      "withdrawal": "Sent to your bank",
+      "staffPay": "Paid {{count}} staff",
+      "boost": "Boosted a job ad",
+      "topUp": "Money added",
+      "cashback": "Referral reward",
+      "repair": "Paid {{shop}}",
+      "callOut": "Call-out for {{name}}"
+    }
+  },
+  "reviews": {
+    "title": "Reviews",
+    "subtitle": "What people say about you",
+    "count": "{{count}} reviews",
+    "empty": "No reviews yet",
+    "emptyBody": "Reviews show up here after your first job.",
+    "starsLabel": "{{stars}} stars: {{count}}"
+  },
+  "referral": {
+    "title": "Refer a friend",
+    "headline": "Give {{amount}}, get {{amount}}",
+    "body": "When a friend joins with your code and finishes their first job, you both get {{amount}}.",
+    "codeLabel": "Your code",
+    "share": "Share your code",
+    "shareText": "Join me on NearHand for part-time jobs and puncture help in Salem. Use my code {{code}} when you sign up.",
+    "invited": "Invited",
+    "joined": "Joined",
+    "earned": "Earned",
+    "how": "How it works",
+    "step1": "Share your code with friends",
+    "step2": "They sign up with your code",
+    "step3": "You both get {{amount}} after their first job"
+  },
+  "settings": {
+    "title": "Settings",
+    "preferences": "Preferences",
+    "alerts": "Alerts",
+    "alertsBody": "Alerts start once the app goes live. Your choices are saved now.",
+    "alert": {
+      "work": "Jobs, shifts and requests",
+      "messages": "Messages",
+      "payments": "Payments",
+      "offers": "Offers and news"
+    },
+    "support": "Help and legal",
+    "account": "Account",
+    "version": "NearHand version {{version}}"
+  },
+  "help": {
+    "title": "Help and support",
+    "subtitle": "Answers to common questions",
+    "chat": "Chat with us",
+    "chatBody": "Our team replies within a few hours, every day.",
+    "faqTitle": "Common questions",
+    "faq": {
+      "q1": "How do I get paid for a shift?",
+      "a1": "The business pays you after the shift, by UPI or cash. Paid shifts show in your wallet and earnings.",
+      "q2": "What if a business cancels my shift?",
+      "a2": "You get a notification straight away. Businesses that often cancel late get a lower rating.",
+      "q3": "How is the puncture price decided?",
+      "a3": "Each shop sets its own prices. When a mechanic comes to you, a small visit fee is added.",
+      "q4": "Can I cancel a call-out?",
+      "a4": "Yes, free of charge until the mechanic arrives.",
+      "q5": "Is my phone number shared?",
+      "a5": "No. Everyone talks through the app, and nobody sees your number.",
+      "q6": "How do I change the language?",
+      "a6": "Open Settings and choose Language. The app switches at once."
+    }
+  },
+  "legal": {
+    "terms": "Terms of service",
+    "privacy": "Privacy policy",
+    "updated": "Last updated {{date}}",
+    "draft": "Draft, to be reviewed before launch",
+    "englishOnly": "This page is shown in English until a reviewed translation is ready."
+  },
+  "deleteAccount": {
+    "title": "Delete account",
+    "subtitle": "This permanently removes your NearHand account.",
+    "whatGoes": "What gets deleted",
+    "item1": "All your profiles: worker, business, rider and shop",
+    "item2": "Messages, notifications and wallet history",
+    "item3": "Saved jobs, vehicles and requests",
+    "keep": "Records the law requires, such as payments already made, are kept for as long as it requires.",
+    "confirm": "I understand this can't be undone",
+    "button": "Delete my account",
+    "done": "Your account was deleted"
   }
 }

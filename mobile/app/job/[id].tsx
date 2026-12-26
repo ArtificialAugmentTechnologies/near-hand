@@ -27,11 +27,13 @@ import { JobTags } from '@/components/features/jobs/JobTags';
 import { SlotsLeft } from '@/components/features/jobs/SlotsLeft';
 import {
   Avatar,
+  Backdrop,
   Button,
   Card,
   ErrorState,
   Icon,
   IconButton,
+  type IconName,
   InfoRow,
   PriceTag,
   RatingStars,
@@ -39,7 +41,6 @@ import {
   StatusPill,
   Text,
   VerifiedBadge,
-  type IconName,
 } from '@/components/ui';
 import { APP_SCHEME } from '@/config/app';
 import { useDateText } from '@/hooks/useDateText';
@@ -60,10 +61,8 @@ export default function JobDetail() {
 
   if (job) return <Detail job={job} />;
   return (
-    <View
-      className="flex-1 gap-5 bg-background px-5"
-      style={{ paddingTop: insets.top + spacing[3] }}
-    >
+    <View className="flex-1 gap-5 px-5" style={{ paddingTop: insets.top + spacing[3] }}>
+      <Backdrop />
       <IconButton icon="back" label={t('common.back')} onPress={goBack} />
       {isPending ? (
         <>
@@ -137,7 +136,8 @@ function Detail({ job }: { job: JobListing }) {
     ).catch(() => undefined);
 
   return (
-    <View className="flex-1 bg-background">
+    <View className="flex-1">
+      <Backdrop />
       <StatusBar style={pastArt && scheme === 'dark' ? 'light' : 'dark'} />
       <Animated.ScrollView
         onScroll={onScroll}

@@ -9,6 +9,7 @@ import { WorkerSummary } from '@/components/features/business/WorkerSummary';
 import { JobCardSkeleton } from '@/components/features/jobs/JobCard';
 import {
   Appear,
+  Backdrop,
   Card,
   Chip,
   EmptyState,
@@ -47,7 +48,8 @@ export default function Talent() {
   };
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingTop: insets.top + spacing[3] }}>
+    <View className="flex-1" style={{ paddingTop: insets.top + spacing[3] }}>
+      <Backdrop />
       <View className="gap-3 pb-3">
         <View className="flex-row items-center gap-3 px-4">
           <IconButton

@@ -14,6 +14,7 @@ import { ScrollView, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import {
   Avatar,
+  Backdrop,
   Badge,
   BottomSheet,
   Button,
@@ -97,7 +98,8 @@ export default function Gallery() {
   );
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingTop: insets.top }}>
+    <View className="flex-1" style={{ paddingTop: insets.top }}>
+      <Backdrop />
       <View className="flex-row items-center gap-3 px-4 py-2">
         <IconButton
           icon="back"

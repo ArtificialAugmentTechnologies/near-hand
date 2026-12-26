@@ -1,10 +1,19 @@
 import { formatRupees, type PartnerSummary } from '@app/shared';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Avatar, Button, Icon, PressableScale, Text, Toggle, type IconName } from '@/components/ui';
+import { NotificationBell } from '@/components/features/account/NotificationBell';
+import {
+  Avatar,
+  Button,
+  HeroGradient,
+  Icon,
+  type IconName,
+  PressableScale,
+  Text,
+  Toggle,
+} from '@/components/ui';
 import { useSetOnline } from '@/hooks/usePartner';
 import { useSession } from '@/store/session';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -17,16 +26,13 @@ const OVERLAP = 36;
 
 export function PartnerHero({ summary }: { summary?: PartnerSummary }) {
   const { t } = useTranslation();
-  const { textGradient } = useTheme();
+
   const insets = useSafeAreaInsets();
   const profile = useSession((state) => state.user?.profiles.partner);
 
   return (
     <View>
-      <LinearGradient
-        colors={textGradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
+      <HeroGradient
         style={{
           paddingTop: insets.top + spacing[5],
           paddingHorizontal: spacing[5],
@@ -43,6 +49,7 @@ export function PartnerHero({ summary }: { summary?: PartnerSummary }) {
               {profile?.shopName}
             </Text>
           </View>
+          <NotificationBell />
           <PressableScale
             onPress={() => router.navigate('/partner/profile')}
             accessibilityLabel={t('tabs.profile')}
@@ -72,7 +79,7 @@ export function PartnerHero({ summary }: { summary?: PartnerSummary }) {
             label={t('home.rating')}
           />
         </PressableScale>
-      </LinearGradient>
+      </HeroGradient>
       <View className="px-4" style={{ marginTop: -OVERLAP }}>
         <OnlineCard summary={summary} />
       </View>

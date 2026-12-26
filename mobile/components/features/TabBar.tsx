@@ -32,7 +32,7 @@ export function FloatingTabBar({
   icons,
   action,
 }: FloatingTabBarProps) {
-  const { colors, shadows, textGradient } = useTheme();
+  const { colors, shadows, textGradient, glass } = useTheme();
   const insets = useSafeAreaInsets();
   const [width, setWidth] = useState(0);
   const item = width / state.routes.length;
@@ -55,8 +55,8 @@ export function FloatingTabBar({
         height: HEIGHT,
         borderRadius: radii.xl,
         borderWidth: 1,
-        borderColor: colors.border,
-        backgroundColor: colors.surface,
+        borderColor: glass.edge,
+        backgroundColor: glass.bar,
         boxShadow: shadows.raised,
       }}
     >
@@ -91,11 +91,16 @@ export function FloatingTabBar({
                   containerStyle={{
                     marginTop: -22,
                     borderRadius: radii.full,
-                    boxShadow: shadows.raised,
+                    boxShadow: shadows.glow,
                   }}
                   className="h-[60px] w-[60px] items-center justify-center overflow-hidden rounded-full border-4 border-surface"
                 >
                   <LinearGradient colors={textGradient} style={StyleSheet.absoluteFill} />
+                  <LinearGradient
+                    colors={[glass.highlight, glass.sheen[1]]}
+                    end={{ x: 0, y: 0.7 }}
+                    style={StyleSheet.absoluteFill}
+                  />
                   {/* Wrapped, so it stacks above the gradient in browsers too. */}
                   <View>
                     <Icon name={icons[route.name] ?? 'plus'} size={28} tint={onGradient} />

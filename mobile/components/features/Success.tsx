@@ -1,6 +1,6 @@
 import type { ReactNode } from 'react';
 import { View } from 'react-native';
-import { Text } from '@/components/ui';
+import { Backdrop, Text } from '@/components/ui';
 import { SuccessAnimation } from './SuccessAnimation';
 
 interface SuccessProps {
@@ -12,7 +12,8 @@ interface SuccessProps {
 
 export function Success({ title, body, children }: SuccessProps) {
   return (
-    <View className="flex-1 items-center justify-center gap-3 bg-background px-6">
+    <View className="flex-1 items-center justify-center gap-3 px-6">
+      <Backdrop />
       <SuccessAnimation />
       <Text variant="h1" align="center">
         {title}

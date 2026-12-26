@@ -6,6 +6,8 @@ import {
   palettes,
   roleAccents,
   textGradients,
+  TONES,
+  tones as tileTones,
   type ColorToken,
   type Scheme,
 } from '@/theme/tokens';
@@ -47,6 +49,13 @@ describe.each(Object.keys(palettes) as Scheme[])('%s theme', (scheme) => {
     for (const stop of textGradients[scheme]) {
       expect(contrastRatio(onGradient, stop)).toBeGreaterThanOrEqual(AA_TEXT);
     }
+  });
+
+  it.each(TONES)('keeps text readable on the %s tile', (tone) => {
+    const { bg, ink, orb } = tileTones[scheme][tone];
+    expect(contrastRatio(ink, bg)).toBeGreaterThanOrEqual(AA_TEXT);
+    // The orb's white icon sits mostly on its deeper end.
+    expect(contrastRatio(onGradient, orb[1])).toBeGreaterThanOrEqual(AA_GRAPHIC);
   });
 });
 

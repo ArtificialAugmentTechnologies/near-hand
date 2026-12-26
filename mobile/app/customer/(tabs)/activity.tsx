@@ -5,7 +5,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { RequestRow } from '@/components/features/roadside/RequestRow';
 import { ShopRowSkeleton } from '@/components/features/roadside/ShopRow';
 import { useTabBarSpace } from '@/components/features/TabBar';
-import { Appear, EmptyState, ErrorState, Text } from '@/components/ui';
+import { Appear, Backdrop, EmptyState, ErrorState, Text } from '@/components/ui';
 import { useRequests } from '@/hooks/useCustomer';
 import { spacing } from '@/theme/tokens';
 
@@ -16,7 +16,8 @@ export default function Activity() {
   const { data = [], isPending, error, refetch } = useRequests();
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingTop: insets.top + spacing[4] }}>
+    <View className="flex-1" style={{ paddingTop: insets.top + spacing[4] }}>
+      <Backdrop />
       <FlatList
         data={data}
         keyExtractor={(request) => request.id}

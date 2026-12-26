@@ -1,5 +1,4 @@
 import { jobRoleById, localityById, shiftPay, type Application } from '@app/shared';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router, useLocalSearchParams } from 'expo-router';
 import { StatusBar } from 'expo-status-bar';
 import { MotiView } from 'moti';
@@ -13,6 +12,7 @@ import { JobTags } from '@/components/features/jobs/JobTags';
 import {
   Button,
   EmptyState,
+  HeroGradient,
   Icon,
   InfoRow,
   PriceTag,
@@ -54,7 +54,7 @@ export default function InviteScreen() {
 function Invite({ application }: { application: Application }) {
   const { t } = useTranslation();
   const locale = useLocale();
-  const { textGradient, shadows } = useTheme();
+  const { shadows } = useTheme();
   const insets = useSafeAreaInsets();
   const reducedMotion = useReducedMotion();
   const { day, hours } = useDateText();
@@ -74,12 +74,7 @@ function Invite({ application }: { application: Application }) {
     });
 
   return (
-    <LinearGradient
-      colors={textGradient}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
-      style={{ flex: 1 }}
-    >
+    <HeroGradient style={{ flex: 1 }}>
       <StatusBar style="light" />
       <ScrollView
         contentContainerStyle={{
@@ -176,6 +171,6 @@ function Invite({ application }: { application: Application }) {
           </View>
         )}
       </View>
-    </LinearGradient>
+    </HeroGradient>
   );
 }

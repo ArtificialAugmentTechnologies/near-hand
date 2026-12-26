@@ -5,7 +5,7 @@ import { useTranslation } from 'react-i18next';
 import { ScrollView, useWindowDimensions, View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { OnboardingArt } from '@/components/features/OnboardingArt';
-import { Button, Chip, Text } from '@/components/ui';
+import { Backdrop, Button, Chip, Text } from '@/components/ui';
 import { useLocale } from '@/i18n';
 import { useSettings } from '@/store/settings';
 import { spacing } from '@/theme/tokens';
@@ -34,9 +34,10 @@ export default function Onboarding() {
 
   return (
     <View
-      className="flex-1 bg-background"
+      className="flex-1"
       style={{ paddingTop: insets.top, paddingBottom: insets.bottom + spacing[3] }}
     >
+      <Backdrop />
       <ScrollView
         ref={pager}
         horizontal

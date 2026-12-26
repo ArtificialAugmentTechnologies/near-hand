@@ -1,5 +1,13 @@
-import type { AuthApi, BusinessApi, CustomerApi, JobsApi, PartnerApi } from '@app/shared';
+import type {
+  AccountApi,
+  AuthApi,
+  BusinessApi,
+  CustomerApi,
+  JobsApi,
+  PartnerApi,
+} from '@app/shared';
 import { USE_MOCK_API } from '@/config/app';
+import { mockAccountApi } from './mock/account';
 import { mockAuthApi } from './mock/auth';
 import { mockBusinessApi } from './mock/business';
 import { mockCustomerApi } from './mock/customer';
@@ -16,3 +24,4 @@ export const jobsApi: JobsApi = mockJobsApi;
 export const businessApi: BusinessApi = mockBusinessApi;
 export const customerApi: CustomerApi = mockCustomerApi;
 export const partnerApi: PartnerApi = mockPartnerApi;
+export const accountApi: AccountApi = mockAccountApi;

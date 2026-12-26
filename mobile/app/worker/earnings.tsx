@@ -1,5 +1,4 @@
 import { formatRupees, jobRoleById, type Application } from '@app/shared';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
@@ -8,6 +7,7 @@ import {
   Card,
   EmptyState,
   ErrorState,
+  HeroGradient,
   RatingStars,
   Screen,
   Skeleton,
@@ -17,14 +17,13 @@ import {
 import { useDateText } from '@/hooks/useDateText';
 import { useApplications, useWorkerSummary } from '@/hooks/useJobs';
 import { useLocale } from '@/i18n';
-import { useTheme } from '@/theme/ThemeProvider';
 import { onGradient, radii, spacing } from '@/theme/tokens';
 
 const onCard = { color: onGradient };
 
 export default function Earnings() {
   const { t } = useTranslation();
-  const { textGradient } = useTheme();
+
   const summary = useWorkerSummary();
   const applications = useApplications();
   const paid = (applications.data ?? [])
@@ -50,12 +49,7 @@ export default function Earnings() {
         </>
       ) : (
         <>
-          <LinearGradient
-            colors={textGradient}
-            start={{ x: 0, y: 0 }}
-            end={{ x: 1, y: 1 }}
-            style={{ borderRadius: radii.xl, padding: spacing[5], gap: spacing[4] }}
-          >
+          <HeroGradient style={{ borderRadius: radii.xl, padding: spacing[5], gap: spacing[4] }}>
             <View>
               <Text style={onCard}>{t('earnings.last30')}</Text>
               <Text variant="display" tabular style={onCard}>
@@ -80,7 +74,7 @@ export default function Earnings() {
                 </Text>
               </View>
             </View>
-          </LinearGradient>
+          </HeroGradient>
 
           <Card>
             <View className="flex-row items-center justify-between gap-3">

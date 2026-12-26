@@ -1,5 +1,6 @@
+import { LinearGradient } from 'expo-linear-gradient';
 import type { ReactNode } from 'react';
-import { View } from 'react-native';
+import { StyleSheet, View } from 'react-native';
 import { useTheme } from '@/theme/ThemeProvider';
 import { radii } from '@/theme/tokens';
 import { PressableScale } from './PressableScale';
@@ -12,10 +13,21 @@ interface CardProps {
   stripe?: string;
 }
 
+/** White and softly lit by day; frosted glass at night. */
 export function Card({ children, onPress, accessibilityLabel, stripe }: CardProps) {
-  const { shadows } = useTheme();
+  const { shadows, glass } = useTheme();
   const body = (
-    <View className="flex-row overflow-hidden rounded-lg border border-border bg-surface">
+    <View
+      className="flex-row overflow-hidden rounded-lg"
+      style={{ backgroundColor: glass.fill, borderWidth: 1, borderColor: glass.edge }}
+    >
+      <LinearGradient
+        colors={glass.sheen}
+        start={{ x: 0, y: 0 }}
+        end={{ x: 0, y: 0.6 }}
+        style={StyleSheet.absoluteFill}
+        pointerEvents="none"
+      />
       {stripe && <View style={{ width: 4, backgroundColor: stripe }} />}
       <View className="flex-1 p-4">{children}</View>
     </View>

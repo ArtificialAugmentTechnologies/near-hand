@@ -1,6 +1,6 @@
 import { LinearGradient } from 'expo-linear-gradient';
 import { ActivityIndicator, StyleSheet, View } from 'react-native';
-import { onGradient, type ColorToken } from '@/theme/tokens';
+import { onGradient, radii, type ColorToken } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 import { Icon, type IconName } from './Icon';
 import { PressableScale } from './PressableScale';
@@ -38,10 +38,12 @@ export function Button({
   disabled = false,
   compact = false,
 }: ButtonProps) {
-  const { colors, textGradient } = useTheme();
+  const { colors, textGradient, shadows, glass } = useTheme();
   const { box, content } = variants[variant];
   const tint = hero ? onGradient : colors[content];
   const inactive = disabled || loading;
+  // The main action glows in its own colour; it dims with the button when unavailable.
+  const glow = hero && !disabled ? { boxShadow: shadows.glow, borderRadius: radii.md } : undefined;
 
   return (
     <PressableScale
@@ -49,18 +51,27 @@ export function Button({
       disabled={inactive}
       accessibilityLabel={label}
       accessibilityState={{ disabled: inactive, busy: loading }}
-      containerStyle={compact ? { alignSelf: 'flex-start' } : undefined}
-      className={`min-h-[52px] flex-row items-center justify-center overflow-hidden rounded-md px-5 py-3 ${
+      containerStyle={[compact ? { alignSelf: 'flex-start' } : undefined, glow]}
+      className={`min-h-[54px] flex-row items-center justify-center overflow-hidden rounded-md px-5 py-3 ${
         hero ? '' : box
       } ${disabled ? 'opacity-50' : ''}`}
     >
       {hero && (
-        <LinearGradient
-          colors={textGradient}
-          start={{ x: 0, y: 0 }}
-          end={{ x: 1, y: 1 }}
-          style={StyleSheet.absoluteFill}
-        />
+        <>
+          <LinearGradient
+            colors={textGradient}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 1, y: 1 }}
+            style={StyleSheet.absoluteFill}
+          />
+          {/* A soft sheen across the top half, like light on a glossy surface. */}
+          <LinearGradient
+            colors={[glass.highlight, glass.sheen[1]]}
+            start={{ x: 0, y: 0 }}
+            end={{ x: 0, y: 0.7 }}
+            style={StyleSheet.absoluteFill}
+          />
+        </>
       )}
       {/* The label keeps its space while loading so the button never changes size. */}
       <View className={`shrink flex-row items-center gap-2 ${loading ? 'opacity-0' : ''}`}>

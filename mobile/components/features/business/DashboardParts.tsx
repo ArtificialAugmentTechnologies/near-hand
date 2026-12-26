@@ -1,19 +1,20 @@
 import { billFor, formatRupees, type BusinessOverview, type JobAd } from '@app/shared';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
+import { NotificationBell } from '@/components/features/account/NotificationBell';
 import {
   Avatar,
   Badge,
   Button,
   Card,
+  HeroGradient,
   Icon,
+  type IconName,
   PressableScale,
   Ring,
   Text,
-  type IconName,
 } from '@/components/ui';
 import { useDateText } from '@/hooks/useDateText';
 import { useSession } from '@/store/session';
@@ -25,15 +26,12 @@ const onHero = { color: onGradient };
 export function DashboardHero({ overview }: { overview?: BusinessOverview }) {
   const { t } = useTranslation();
   const insets = useSafeAreaInsets();
-  const { textGradient } = useTheme();
+
   const profile = useSession((state) => state.user?.profiles.business);
   const { staffConfirmed = 0, staffNeeded = 0 } = overview ?? {};
 
   return (
-    <LinearGradient
-      colors={textGradient}
-      start={{ x: 0, y: 0 }}
-      end={{ x: 1, y: 1 }}
+    <HeroGradient
       style={{
         paddingTop: insets.top + spacing[5],
         paddingHorizontal: spacing[5],
@@ -50,6 +48,7 @@ export function DashboardHero({ overview }: { overview?: BusinessOverview }) {
             {profile?.businessName}
           </Text>
         </View>
+        <NotificationBell />
         <Avatar name={profile?.businessName ?? ''} uri={profile?.photoUri} />
       </View>
       <View className="flex-row items-center gap-5">
@@ -78,7 +77,7 @@ export function DashboardHero({ overview }: { overview?: BusinessOverview }) {
           />
         </View>
       </View>
-    </LinearGradient>
+    </HeroGradient>
   );
 }
 

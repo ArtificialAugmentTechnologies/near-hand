@@ -1,10 +1,18 @@
 import { formatRupees, type WorkerSummary } from '@app/shared';
-import { LinearGradient } from 'expo-linear-gradient';
 import { router } from 'expo-router';
 import { useTranslation } from 'react-i18next';
 import { View } from 'react-native';
 import { useSafeAreaInsets } from 'react-native-safe-area-context';
-import { Avatar, Icon, PressableScale, Text, Toggle, type IconName } from '@/components/ui';
+import { NotificationBell } from '@/components/features/account/NotificationBell';
+import {
+  Avatar,
+  HeroGradient,
+  Icon,
+  type IconName,
+  PressableScale,
+  Text,
+  Toggle,
+} from '@/components/ui';
 import { useSetAvailable } from '@/hooks/useJobs';
 import { useSession } from '@/store/session';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -22,16 +30,13 @@ function greetingKey(hour: number) {
 
 export function HomeHero({ summary }: { summary?: WorkerSummary }) {
   const { t } = useTranslation();
-  const { textGradient } = useTheme();
+
   const insets = useSafeAreaInsets();
   const profile = useSession((state) => state.user?.profiles.worker);
 
   return (
     <View>
-      <LinearGradient
-        colors={textGradient}
-        start={{ x: 0, y: 0 }}
-        end={{ x: 1, y: 1 }}
+      <HeroGradient
         style={{
           paddingTop: insets.top + spacing[5],
           paddingHorizontal: spacing[5],
@@ -51,6 +56,7 @@ export function HomeHero({ summary }: { summary?: WorkerSummary }) {
               {profile?.name}
             </Text>
           </View>
+          <NotificationBell />
           <PressableScale
             onPress={() => router.navigate('/worker/profile')}
             accessibilityLabel={t('tabs.profile')}
@@ -72,7 +78,7 @@ export function HomeHero({ summary }: { summary?: WorkerSummary }) {
           <Stat icon="job" value={summary && String(summary.shiftsDone)} label={t('home.shifts')} />
           <Stat icon="star" value={summary?.rating.toFixed(1)} label={t('home.rating')} />
         </PressableScale>
-      </LinearGradient>
+      </HeroGradient>
       <View className="px-4" style={{ marginTop: -OVERLAP }}>
         <AvailabilityCard available={summary?.available ?? false} />
       </View>

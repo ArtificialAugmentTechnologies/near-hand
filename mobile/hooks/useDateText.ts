@@ -28,5 +28,24 @@ export function useDateText() {
     return `${date(value)}, ${formatTime(value.getHours() * 60 + value.getMinutes())}`;
   };
 
-  return { day, hours, moment };
+  /** "Just now", "5 min ago", "3 h ago", "Yesterday", then the date, for a time in ms. */
+  const ago = (at: number, now: number) => {
+    const minutes = Math.floor((now - at) / 60_000);
+    if (minutes < 1) return t('dates.justNow');
+    if (minutes < 60) return t('dates.minutesAgo', { minutes });
+    const hours = Math.floor(minutes / 60);
+    if (hours < 24 && dayDifference(new Date(at), new Date(now)) === 0) {
+      return t('dates.hoursAgo', { hours });
+    }
+    if (dayDifference(new Date(at), new Date(now)) === 1) return t('dates.yesterday');
+    return date(new Date(at));
+  };
+
+  /** "6:30 PM" for a time in ms, as shown beside a message. */
+  const clock = (at: number) => {
+    const value = new Date(at);
+    return formatTime(value.getHours() * 60 + value.getMinutes());
+  };
+
+  return { day, hours, moment, ago, clock };
 }

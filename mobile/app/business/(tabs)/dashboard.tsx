@@ -15,7 +15,7 @@ import {
 } from '@/components/features/business/DashboardParts';
 import { JobCardSkeleton } from '@/components/features/jobs/JobCard';
 import { useTabBarSpace } from '@/components/features/TabBar';
-import { Appear, EmptyState, ErrorState, Text } from '@/components/ui';
+import { Appear, EmptyState, ErrorState, Page, Text } from '@/components/ui';
 import { useAds, useOverview } from '@/hooks/useBusiness';
 import { useTheme } from '@/theme/ThemeProvider';
 import { spacing } from '@/theme/tokens';
@@ -45,11 +45,11 @@ export default function Dashboard() {
   };
 
   return (
-    <>
+    <Page>
       {/* White clock and battery only while the indigo header is behind them. */}
       {focused && overHero && <StatusBar style="light" />}
       <ScrollView
-        className="flex-1 bg-background"
+        className="flex-1"
         contentContainerStyle={{ paddingBottom: bottom, gap: spacing[6] }}
         showsVerticalScrollIndicator={false}
         onScroll={({ nativeEvent }) => setOverHero(nativeEvent.contentOffset.y < HERO_VISIBLE)}
@@ -119,6 +119,6 @@ export default function Dashboard() {
           )}
         </View>
       </ScrollView>
-    </>
+    </Page>
   );
 }

@@ -7,7 +7,7 @@ import { useSafeAreaInsets } from 'react-native-safe-area-context';
 import { ApplicationRow } from '@/components/features/jobs/ApplicationRow';
 import { JobCardSkeleton } from '@/components/features/jobs/JobCard';
 import { useTabBarSpace } from '@/components/features/TabBar';
-import { Appear, Chip, EmptyState, ErrorState, Text } from '@/components/ui';
+import { Appear, Backdrop, Chip, EmptyState, ErrorState, Text } from '@/components/ui';
 import { useApplications } from '@/hooks/useJobs';
 import { spacing } from '@/theme/tokens';
 
@@ -23,7 +23,8 @@ export default function MyJobs() {
   const shown = filter === 'all' ? data : data.filter(({ status }) => status === filter);
 
   return (
-    <View className="flex-1 bg-background" style={{ paddingTop: insets.top + spacing[4] }}>
+    <View className="flex-1" style={{ paddingTop: insets.top + spacing[4] }}>
+      <Backdrop />
       <View className="gap-4 pb-4">
         <View className="px-4">
           <Text variant="h1">{t('myJobs.title')}</Text>
