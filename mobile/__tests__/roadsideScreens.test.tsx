@@ -38,7 +38,8 @@ describe('rider screens', () => {
     await renderRouter(customerRoutes, { initialUrl: '/customer/home', wrapper: Providers });
     expect(await screen.findByText('Shops near you')).toBeTruthy();
     expect(screen.getByRole('button', { name: /^Tubeless puncture, from ₹/ })).toBeTruthy();
-    expect(await screen.findByText('Kongu Tubeless Centre')).toBeTruthy();
+    // Three nearby shops, each priced by its puncture fix rather than its cheapest air fill.
+    expect(await screen.findAllByText('Puncture')).toHaveLength(3);
   });
 
   it('shows the mechanic on the way', async () => {

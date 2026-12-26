@@ -1,6 +1,7 @@
 import { formatRupees, REFERRAL_REWARD, type Role } from '@app/shared';
 import { router, type Href } from 'expo-router';
 import { useTranslation } from 'react-i18next';
+import { offerPhotos } from '@/components/features/roadside/servicePhotos';
 import type { BannerTone } from '@/theme/tokens';
 import type { Banner } from './PromoCarousel';
 import type { Scene } from './SceneArt';
@@ -21,6 +22,7 @@ interface Slot {
   scene: Scene;
   tone: BannerTone;
   href: Href;
+  photo?: number;
 }
 
 /** Each banner leads to a screen that exists; none promises an offer the app doesn't have. */
@@ -34,7 +36,13 @@ const SLOTS: Record<Role, Slot[]> = {
   customer: [
     { id: 'help', scene: 'scooter', tone: 'violet', href: '/customer/request' },
     { id: 'price', scene: 'tyre', tone: 'coral', href: '/customer/request' },
-    { id: 'shops', scene: 'tyre', tone: 'teal', href: '/customer/shops' },
+    {
+      id: 'shops',
+      scene: 'tyre',
+      tone: 'teal',
+      href: '/customer/shops',
+      photo: offerPhotos.roadsideShop,
+    },
     { id: 'refer', scene: 'gift', tone: 'blue', href: '/referral' },
   ],
   business: [
@@ -52,10 +60,11 @@ const SLOTS: Record<Role, Slot[]> = {
 export function useBanners(role: Role): Banner[] {
   const { t } = useTranslation();
   const amount = formatRupees(REFERRAL_REWARD);
-  return SLOTS[role].map(({ id, scene, tone, href }) => ({
+  return SLOTS[role].map(({ id, scene, tone, href, photo }) => ({
     id,
     scene,
     tone,
+    photo,
     title: t(`promo.${id}.title`, { amount }),
     body: t(`promo.${id}.body`),
     cta: t(`promo.${id}.cta`),

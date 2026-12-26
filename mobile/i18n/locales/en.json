@@ -673,7 +673,20 @@
     "getHelp": "Get help now",
     "whatsWrong": "What do you need?",
     "nearbyShops": "Shops near you",
-    "seeAll": "See all"
+    "seeAll": "See all",
+    "searchPlaceholder": "Search puncture, air fill or a shop",
+    "searchLabel": "Search services and shops",
+    "clearSearch": "Clear search",
+    "services": "Services",
+    "shops": "Shops",
+    "noResultsTitle": "Nothing found for “{{query}}”",
+    "noResultsBody": "Try “puncture”, “air” or a shop's name.",
+    "noShopsTitle": "No shops near {{area}} yet",
+    "noShopsBody": "A mechanic can still come to you.",
+    "changeArea": "Change area, now {{area}}",
+    "punctureFrom": "Puncture",
+    "activeBooking": "Your booking",
+    "trackBooking": "Track"
   },
   "request": {
     "title": "Get help",
@@ -1009,5 +1022,9 @@
       "body": "Stay online while your shop is open to get call-outs.",
       "cta": "Earnings"
     }
+  },
+  "demo": {
+    "badge": "Demo",
+    "hint": "Demo: shops, prices and ratings are examples, not real."
   }
 }

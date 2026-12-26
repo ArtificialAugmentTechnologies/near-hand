@@ -354,6 +354,20 @@ export const radii = { sm: 14, md: 18, lg: 24, xl: 32, full: 999 } as const;
 
 export const MIN_TOUCH = 48;
 
+/**
+ * Screen widths where layouts change, and the widest content gets. Phones are designed first;
+ * tablets and the web get more columns, never wider cards.
+ */
+export const layout = {
+  tablet: 768,
+  desktop: 1024,
+  maxContent: 1120,
+  gutter: spacing[4],
+} as const;
+
+/** Animation lengths in ms. Everything sits in 150–300 so the app feels quick, never sluggish. */
+export const durations = { fast: 150, base: 220, slow: 300 } as const;
+
 /** Shadows carry a little violet, so cards seem lit by the brand colour. `glow` is for the main action. */
 export const shadows: Record<Scheme, { card: string; raised: string; glow: string }> = {
   light: {
