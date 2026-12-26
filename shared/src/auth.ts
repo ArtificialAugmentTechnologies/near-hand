@@ -22,6 +22,8 @@ export const API_ERROR_CODES = [
   'otp_locked',
   'job_full',
   'invite_expired',
+  'no_mechanic',
+  'request_expired',
   'not_allowed',
   'not_found',
   'network',

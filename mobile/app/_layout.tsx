@@ -91,10 +91,11 @@ function Navigator() {
         <Stack.Protected guard={signedIn && activeRole === 'business'}>
           <Stack.Screen name="business" />
         </Stack.Protected>
-        <Stack.Protected
-          guard={signedIn && (activeRole === 'customer' || activeRole === 'partner')}
-        >
-          <Stack.Screen name="home" />
+        <Stack.Protected guard={signedIn && activeRole === 'customer'}>
+          <Stack.Screen name="customer" />
+        </Stack.Protected>
+        <Stack.Protected guard={signedIn && activeRole === 'partner'}>
+          <Stack.Screen name="partner" />
         </Stack.Protected>
       </Stack>
     </>

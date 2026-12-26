@@ -29,5 +29,5 @@ npm test
 | Text in any language | `mobile/i18n/locales/*.json` |
 | Job and service categories | `shared/src/verticals.ts` |
 | Job templates, plans and prices | `shared/src/hiring.ts` |
-| Demo jobs, businesses and workers | `shared/src/seed/` |
+| Demo jobs, businesses, workers, tyre shops and riders | `shared/src/seed/` |
 | Logo and icons (placeholders for now) | `mobile/assets/brand/` |

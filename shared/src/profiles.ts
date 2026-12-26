@@ -69,20 +69,31 @@ export const businessProfileSchema = z.object({
     .regex(/^(\d{2}[A-Z]{5}\d{4}[A-Z][A-Z\d]Z[A-Z\d])?$/, 'errors.gst'),
 });
 
-export const customerProfileSchema = z.object({
-  photoUri: photo,
-  name: text('errors.name'),
-  localityId: choice,
-  /** Accepts "tn 30 ab 1234"; stored as "TN30AB1234". */
-  vehicleNumber: z
+/** Indian registration numbers, state series and BH series. */
+const VEHICLE_NUMBER = /^([A-Z]{2}\d{1,2}[A-Z]{0,3}\d{4}|\d{2}BH\d{4}[A-Z]{1,2})$/;
+
+/** Accepts "tn 30 ab 1234"; stored as "TN30AB1234". */
+export const vehicleNumber = (required: boolean) =>
+  z
     .string()
     .transform((value) => value.replace(/[\s-]/g, '').toUpperCase())
     .pipe(
       z
         .string()
-        .regex(/^([A-Z]{2}\d{1,2}[A-Z]{0,3}\d{4}|\d{2}BH\d{4}[A-Z]{1,2})?$/, 'errors.vehicle'),
-    ),
-  vehicleModel: z.string().trim().max(60, 'errors.tooLong'),
+        .refine(
+          (value) => VEHICLE_NUMBER.test(value) || (!required && value === ''),
+          'errors.vehicle',
+        ),
+    );
+
+export const vehicleModel = z.string().trim().max(60, 'errors.tooLong');
+
+export const customerProfileSchema = z.object({
+  photoUri: photo,
+  name: text('errors.name'),
+  localityId: choice,
+  vehicleNumber: vehicleNumber(false),
+  vehicleModel,
 });
 
 export const partnerProfileSchema = z

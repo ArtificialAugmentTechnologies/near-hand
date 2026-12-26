@@ -1,8 +1,10 @@
-import type { AuthApi, BusinessApi, JobsApi } from '@app/shared';
+import type { AuthApi, BusinessApi, CustomerApi, JobsApi, PartnerApi } from '@app/shared';
 import { USE_MOCK_API } from '@/config/app';
 import { mockAuthApi } from './mock/auth';
 import { mockBusinessApi } from './mock/business';
+import { mockCustomerApi } from './mock/customer';
 import { mockJobsApi } from './mock/jobs';
+import { mockPartnerApi } from './mock/partner';
 
 if (!USE_MOCK_API) {
   throw new Error('The real API arrives in Phase 7. Set EXPO_PUBLIC_USE_MOCK_API=true until then.');
@@ -12,3 +14,5 @@ if (!USE_MOCK_API) {
 export const authApi: AuthApi = mockAuthApi;
 export const jobsApi: JobsApi = mockJobsApi;
 export const businessApi: BusinessApi = mockBusinessApi;
+export const customerApi: CustomerApi = mockCustomerApi;
+export const partnerApi: PartnerApi = mockPartnerApi;

@@ -1,6 +1,6 @@
 # Build plan
 
-**Status: Phases 1 to 4 are built and pass their checks in the browser. None has been run on an Android phone yet.**
+**Status: Phases 1 to 5 are built. Phases 1 to 4 pass their checks in the browser. Phase 5 passes its typecheck, lint and screen tests, and its web build loads, but it has not yet been clicked through in a browser. None has been run on an Android phone yet.**
 
 ## Phases
 
@@ -8,7 +8,7 @@
 - [x] **2. Auth and onboarding**: splash, onboarding, OTP login (mock), role selection, profile setup for four roles
 - [x] **3. Gig jobs, worker**: home feed, search and filters, job detail, apply, applications, invitations, check-in/out
 - [x] **4. Gig jobs, business**: dashboard, post-job wizard, applicants, talent search, shifts and attendance, ratings
-- [ ] **5. Puncture service**: request flow, map and simulated tracking, nearby shops, partner screens
+- [x] **5. Puncture service**: request flow, map and simulated tracking, nearby shops, partner screens
 - [ ] **6. Shared and polish**: chat, notifications, wallet, reviews, settings, plans, referral, offline states, animation and accessibility passes, EAS config, Play Store docs
 - [ ] **7. Backend**: Node API, Drizzle on Neon, seed, OTP and JWT auth, Socket.io, Swagger, then switch screens off mock data. *Needs the Neon `DATABASE_URL`.*
 - [ ] **8. Admin panel**: outline first, build on request
@@ -60,14 +60,22 @@ docs/               Play Store checklist and data safety (Phase 6)
 - **Demo workers answer invitations by themselves** after a few seconds, and the screen says so.
 - **Check-in does not check location yet**, and the screen says so.
 - **Photos stay on the phone** until the backend has uploads (Phase 7).
+- **The map is a drawn plan of Salem's areas**, not a street map, until a Maps API key is chosen. It needs no key and works on the web, where react-native-maps does not.
+- **A rider's location is an area plus a landmark** ("opposite the post office"). GPS and a map pin come with real maps.
+- **Tracking is simulated and runs faster than real life**: a request moves through accepted, on the way, arrived, fixing and done in under a minute, so the whole flow can be watched in a demo.
+- **The rider pays the shop's price plus a ₹30 visit fee.** NearHand's 10% comes out of the shop's side. Both numbers are placeholders in `shared/src/roadside.ts`.
+- **One call-out at a time** per rider. Cancelling is free until the mechanic arrives.
+- **Demo shops answer riders' requests, and demo riders send requests to a shop that is online.** Shop names and riders are invented (`shared/src/seed/shops.ts`, `riders.ts`). A rider never reaches their own shop on the same phone; that needs the backend (Phase 7).
+- **A shop with a 0 km radius is counter-only**: it is listed in nearby shops but gets no call-outs.
+- **Phone numbers are never shown** to the other side. Calling through the app comes with the backend.
 - **Moti 0.30** works but its types don't match React Native 0.88, so transitions go through `theme/motion.ts`.
 
 ## Deferred
 
 - Lottie: used for the success screen. Onboarding and empty states use animated icons until final artwork exists.
-- Map pin for business and shop addresses: Phase 5, with maps. Profiles store an address and an area for now.
+- Real maps, GPS and a map pin for business, shop and rider locations: once a Maps API key is chosen. Profiles store an address and an area for now, and the app draws a plan of the areas.
 - Terms and Privacy links on the login screen: Phase 6, with those screens.
-- Customer and partner homes: `mobile/app/home.tsx` is a placeholder until Phase 5.
+- Calling or chatting with the mechanic: Phase 6 (chat) and Phase 7 (calls).
 - Invoice as a PDF: Phase 6. It is a screen for now.
 - Plan limits and boost charges are shown but not enforced: they need real payments.
 - Automatic SMS reading is wired in the code field but can only be tested once real SMS is sent (Phase 7).
@@ -80,6 +88,8 @@ docs/               Play Store checklist and data safety (Phase 6)
 
 - [x] App name confirmed: NearHand. The Android package name can never change after the first Play Store upload.
 - [ ] Decide plan prices and limits, and the boost price. The ones in `shared/src/hiring.ts` are placeholders.
+- [ ] Decide the call-out visit fee and the commission on puncture jobs (who pays it, and how much). Both are placeholders in `shared/src/roadside.ts`.
+- [ ] Choose a maps provider and get an API key.
 - [ ] Check the women-only shift option against Indian law on job advertisements.
 - [ ] Have native speakers review the Tamil, Telugu and Hindi text.
 - [ ] Get legal advice before storing Aadhaar images: Indian law restricts how they may be collected and kept. Masked Aadhaar or another ID may be safer.

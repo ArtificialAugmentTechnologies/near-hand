@@ -7,6 +7,7 @@ export * from './locales';
 export * from './money';
 export * from './places';
 export * from './profiles';
+export * from './roadside';
 export * from './roles';
 export * from './seed';
 export * from './services';

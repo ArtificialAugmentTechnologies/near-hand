@@ -2,11 +2,15 @@ import type { Role } from '@app/shared';
 import { router } from 'expo-router';
 import { useSession } from '@/store/session';
 
-/** Each role's own home. Customers and partners get theirs in Phase 5. */
-export function homePath(role: Role) {
-  if (role === 'worker') return '/worker/home';
-  return role === 'business' ? '/business/dashboard' : '/home';
-}
+const HOMES = {
+  worker: '/worker/home',
+  business: '/business/dashboard',
+  customer: '/customer/home',
+  partner: '/partner/requests',
+} as const satisfies Record<Role, string>;
+
+/** Each role's own home. */
+export const homePath = (role: Role) => HOMES[role];
 
 /**
  * Returns to the one existing Home, or opens it, leaving no finished form behind for Back.

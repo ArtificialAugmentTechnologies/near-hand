@@ -17,10 +17,12 @@ import ChevronDown from 'lucide-react-native/icons/chevron-down';
 import ChevronRight from 'lucide-react-native/icons/chevron-right';
 import CircleAlert from 'lucide-react-native/icons/circle-alert';
 import CircleCheck from 'lucide-react-native/icons/circle-check';
+import CircleDot from 'lucide-react-native/icons/circle-dot';
 import CircleX from 'lucide-react-native/icons/circle-x';
 import Clock from 'lucide-react-native/icons/clock';
 import HandPlatter from 'lucide-react-native/icons/hand-platter';
 import Heart from 'lucide-react-native/icons/heart';
+import History from 'lucide-react-native/icons/history';
 import Hourglass from 'lucide-react-native/icons/hourglass';
 import House from 'lucide-react-native/icons/house';
 import IdCard from 'lucide-react-native/icons/id-card';
@@ -29,8 +31,10 @@ import IndianRupee from 'lucide-react-native/icons/indian-rupee';
 import Info from 'lucide-react-native/icons/info';
 import Languages from 'lucide-react-native/icons/languages';
 import LogIn from 'lucide-react-native/icons/log-in';
+import LocateFixed from 'lucide-react-native/icons/locate-fixed';
 import LogOut from 'lucide-react-native/icons/log-out';
 import MailOpen from 'lucide-react-native/icons/mail-open';
+import MapIcon from 'lucide-react-native/icons/map';
 import MapPin from 'lucide-react-native/icons/map-pin';
 import MessageCircle from 'lucide-react-native/icons/message-circle';
 import Minus from 'lucide-react-native/icons/minus';
@@ -40,6 +44,8 @@ import Package from 'lucide-react-native/icons/package';
 import Palette from 'lucide-react-native/icons/palette';
 import PartyPopper from 'lucide-react-native/icons/party-popper';
 import Plus from 'lucide-react-native/icons/plus';
+import Power from 'lucide-react-native/icons/power';
+import QrCode from 'lucide-react-native/icons/qr-code';
 import Receipt from 'lucide-react-native/icons/receipt';
 import Repeat from 'lucide-react-native/icons/repeat';
 import Search from 'lucide-react-native/icons/search';
@@ -60,6 +66,7 @@ import UserRound from 'lucide-react-native/icons/user-round';
 import UsersRound from 'lucide-react-native/icons/users-round';
 import Utensils from 'lucide-react-native/icons/utensils';
 import Wallet from 'lucide-react-native/icons/wallet';
+import Wind from 'lucide-react-native/icons/wind';
 import Wrench from 'lucide-react-native/icons/wrench';
 import X from 'lucide-react-native/icons/x';
 import Zap from 'lucide-react-native/icons/zap';
@@ -68,6 +75,7 @@ import type { ColorToken } from '@/theme/tokens';
 import { useTheme } from '@/theme/ThemeProvider';
 
 const icons = {
+  air: Wind,
   alert: CircleAlert,
   back: ArrowLeft,
   bag: Backpack,
@@ -94,6 +102,7 @@ const icons = {
   festival: PartyPopper,
   filters: SlidersHorizontal,
   heart: Heart,
+  history: History,
   home: House,
   hourglass: Hourglass,
   idCard: IdCard,
@@ -102,7 +111,9 @@ const icons = {
   invite: MailOpen,
   job: BriefcaseBusiness,
   languages: Languages,
+  locate: LocateFixed,
   logout: LogOut,
+  map: MapIcon,
   minus: Minus,
   morning: Sunrise,
   night: Moon,
@@ -115,6 +126,8 @@ const icons = {
   phone: Smartphone,
   pin: MapPin,
   plus: Plus,
+  power: Power,
+  qr: QrCode,
   rejected: CircleX,
   rupee: IndianRupee,
   search: Search,
@@ -128,6 +141,7 @@ const icons = {
   sweets: Candy,
   timer: Timer,
   travel: Bus,
+  tyre: CircleDot,
   verified: BadgeCheck,
   wallet: Wallet,
   wrench: Wrench,
