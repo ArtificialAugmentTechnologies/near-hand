@@ -105,6 +105,53 @@ export const textGradients: Record<Scheme, Gradient> = {
   dark: ['#4434D4', '#6D28D9', '#A21CAF'],
 };
 
+/**
+ * Colours for the drawn illustrations (`components/art`). Pairs are a lit top and a shaded bottom,
+ * which gives the scenes their soft 3D look. Same in both themes: the art sits on its own tiles.
+ */
+export const art = {
+  white: '#FFFFFF',
+  shadow: 'rgba(30, 20, 90, 0.18)',
+  shine: 'rgba(255, 255, 255, 0.6)',
+  steam: 'rgba(255, 255, 255, 0.85)',
+  ink: '#1F1B3A',
+  plate: ['#FFFFFF', '#DAD7F0'],
+  steel: ['#FBFBFF', '#A7ACC6'],
+  gold: ['#FFE08A', '#F59E0B'],
+  goldDeep: '#B45309',
+  laddu: ['#FFC857', '#E07B00'],
+  ladduDot: '#FFF1C2',
+  pink: ['#FF9CC2', '#DB2777'],
+  ribbon: ['#FFE680', '#F5B700'],
+  tyre: ['#555A72', '#1E2132'],
+  tread: '#363A52',
+  rim: ['#F1F3FA', '#9AA1BC'],
+  patch: ['#FF9A6B', '#E8541E'],
+  mint: ['#6EE7B7', '#0E9F75'],
+  violet: ['#B3A6FF', '#5B4CF5'],
+  sky: ['#8CCBFF', '#2563EB'],
+  coral: ['#FFA08F', '#E8453C'],
+  skin: ['#FFD3A8', '#E39B62'],
+  skinDeep: ['#D69A6A', '#9A6038'],
+  hair: '#2A2140',
+  leaf: ['#86EFAC', '#16A34A'],
+  paper: ['#FFFFFF', '#E8E6F7'],
+  line: '#C9C5E6',
+  check: '#16A34A',
+} as const;
+
+/**
+ * Offer banners. Each is deep enough for `onGradient` text, which the contrast test checks; the
+ * picture sits on the light side.
+ */
+export const bannerGradients = {
+  violet: ['#4F3BEF', '#8B2FD9'],
+  coral: ['#D02F3A', '#A3175A'],
+  teal: ['#0F766E', '#155E75'],
+  blue: ['#1D4ED8', '#5B21B6'],
+} as const satisfies Record<string, Gradient>;
+export type BannerTone = keyof typeof bannerGradients;
+
 /** Glows drifting through the hero gradient: a warm one and a cool one. */
 export const heroGlows = { warm: '#FB923C', cool: '#22D3EE' } as const;
 

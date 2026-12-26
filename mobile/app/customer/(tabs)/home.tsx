@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView, View } from 'react-native';
+import { PromoCarousel, useBanners } from '@/components/art';
 import { ActiveRequestCard } from '@/components/features/roadside/ActiveRequestCard';
 import { CustomerHero } from '@/components/features/roadside/CustomerHero';
 import { lowestPrice, ServiceTile } from '@/components/features/roadside/ServiceParts';
@@ -28,6 +29,7 @@ export default function CustomerHome() {
   const active = useActiveRequest();
   const shops = useShops();
   const nearest = shops.data?.slice(0, 3) ?? [];
+  const banners = useBanners('customer');
 
   const refresh = async () => {
     setRefreshing(true);
@@ -63,6 +65,8 @@ export default function CustomerHome() {
             </Appear>
           </View>
         )}
+
+        <PromoCarousel banners={banners} />
 
         <View className="gap-3 px-4">
           <Text variant="h2">{t('customer.whatsWrong')}</Text>

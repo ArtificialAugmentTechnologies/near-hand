@@ -14,7 +14,8 @@ import { JobCard, JobCardSkeleton } from '@/components/features/jobs/JobCard';
 import { useTabBarSpace } from '@/components/features/TabBar';
 import { InviteCard, TodayShiftCard } from '@/components/features/worker/ActionCards';
 import { HomeHero } from '@/components/features/worker/HomeHero';
-import { Appear, Chip, EmptyState, ErrorState, Page, Text, toIconName } from '@/components/ui';
+import { CategoryBubbles, PromoCarousel, useBanners, verticalArt } from '@/components/art';
+import { Appear, EmptyState, ErrorState, Page, Text } from '@/components/ui';
 import { useApplications, useJobList, useRecommended, useWorkerSummary } from '@/hooks/useJobs';
 import { useLocale } from '@/i18n';
 import { useTheme } from '@/theme/ThemeProvider';
@@ -23,6 +24,7 @@ import { spacing } from '@/theme/tokens';
 const staffing = VERTICALS.filter(({ type }) => type === 'staffing');
 
 const HERO_VISIBLE = 200;
+const ALL = 'all';
 
 export default function WorkerHome() {
   const { t } = useTranslation();
@@ -34,6 +36,7 @@ export default function WorkerHome() {
   const [refreshing, setRefreshing] = useState(false);
   const [overHero, setOverHero] = useState(true);
   const focused = useIsFocused();
+  const banners = useBanners('worker');
 
   const summary = useWorkerSummary();
   const applications = useApplications();
@@ -74,27 +77,21 @@ export default function WorkerHome() {
         </View>
       )}
 
-      <ScrollView
-        horizontal
-        showsHorizontalScrollIndicator={false}
-        contentContainerStyle={{ paddingHorizontal: spacing[4], gap: spacing[2] }}
-      >
-        <Chip
-          label={t('jobs.all')}
-          selected={verticalId === null}
-          onPress={() => setVerticalId(null)}
+      <PromoCarousel banners={banners} />
+
+      <View className="gap-3">
+        <View className="px-4">
+          <Text variant="h2">{t('home.categories')}</Text>
+        </View>
+        <CategoryBubbles
+          bubbles={[
+            { id: ALL, label: t('jobs.all'), scene: 'team', tone: 'lilac' },
+            ...staffing.map(({ id, name }) => ({ id, label: name[locale], ...verticalArt(id) })),
+          ]}
+          selected={verticalId ?? ALL}
+          onSelect={(id) => setVerticalId(id === ALL ? null : id)}
         />
-        {staffing.map(({ id, name, icon, accent }) => (
-          <Chip
-            key={id}
-            label={name[locale]}
-            icon={toIconName(icon)}
-            accent={accent}
-            selected={verticalId === id}
-            onPress={() => setVerticalId(id)}
-          />
-        ))}
-      </ScrollView>
+      </View>
 
       {showPicks && (
         <View className="gap-3">

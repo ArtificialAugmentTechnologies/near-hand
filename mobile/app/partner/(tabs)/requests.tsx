@@ -6,6 +6,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useEffect, useRef, useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView, View } from 'react-native';
+import { PromoCarousel, useBanners } from '@/components/art';
 import { JobRow } from '@/components/features/roadside/JobRow';
 import { PartnerHero } from '@/components/features/roadside/PartnerHero';
 import { ShopRowSkeleton } from '@/components/features/roadside/ShopRow';
@@ -28,6 +29,7 @@ export default function Requests() {
   const [refreshing, setRefreshing] = useState(false);
   const { data: summary } = usePartnerSummary();
   const { data: jobs = [], isPending, error, refetch } = usePartnerJobs();
+  const banners = useBanners('partner');
 
   const waiting = jobs.filter(({ status }) => status === 'requested');
   const current = jobs.filter(({ status }) => status !== 'requested' && isActive(status));
@@ -97,6 +99,8 @@ export default function Requests() {
             />
           </View>
         )}
+
+        <PromoCarousel banners={banners} />
 
         <View className="gap-3 px-4">
           <Text variant="h2">{t('partner.recent')}</Text>

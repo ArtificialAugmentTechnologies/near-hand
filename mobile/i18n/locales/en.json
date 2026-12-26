@@ -288,7 +288,8 @@
     "notAvailableBody": "Turn on to get invitations",
     "picked": "Picked for you",
     "pickedBody": "Based on your skills and free time",
-    "near": "Jobs near you"
+    "near": "Jobs near you",
+    "categories": "What kind of work?"
   },
   "tabs": {
     "home": "Home",
@@ -951,5 +952,62 @@
     "confirm": "I understand this can't be undone",
     "button": "Delete my account",
     "done": "Your account was deleted"
+  },
+  "promo": {
+    "season": {
+      "title": "Wedding season shifts are open",
+      "body": "Serve, cook and help at events near you.",
+      "cta": "Find shifts"
+    },
+    "sweets": {
+      "title": "Festival packing work",
+      "body": "Sweet shops need extra hands before festivals.",
+      "cta": "See jobs"
+    },
+    "pay": {
+      "title": "Your earnings, one tap away",
+      "body": "See what you earned and send it to your bank.",
+      "cta": "Open wallet"
+    },
+    "refer": {
+      "title": "Give {{amount}}, get {{amount}}",
+      "body": "Invite a friend to NearHand.",
+      "cta": "Invite"
+    },
+    "help": {
+      "title": "Flat tyre? Don’t push it.",
+      "body": "A mechanic comes to you, wherever you stopped.",
+      "cta": "Get help"
+    },
+    "price": {
+      "title": "Know the price first",
+      "body": "Every shop shows its price before you book.",
+      "cta": "Book now"
+    },
+    "shops": {
+      "title": "Tyre shops near you",
+      "body": "Walk in to the nearest shop, open now.",
+      "cta": "See shops"
+    },
+    "post": {
+      "title": "Need staff for an event?",
+      "body": "Post a job in two minutes and start getting applicants.",
+      "cta": "Post a job"
+    },
+    "talent": {
+      "title": "Hire people you can trust",
+      "body": "Verified workers, rated by other businesses.",
+      "cta": "Find workers"
+    },
+    "plans": {
+      "title": "Get more applicants",
+      "body": "Boost your job ads with a plan.",
+      "cta": "See plans"
+    },
+    "online": {
+      "title": "More riders, more earnings",
+      "body": "Stay online while your shop is open to get call-outs.",
+      "cta": "Earnings"
+    }
   }
 }

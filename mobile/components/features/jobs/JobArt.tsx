@@ -1,9 +1,10 @@
 import { jobRoleById, verticalById } from '@app/shared';
 import { LinearGradient } from 'expo-linear-gradient';
 import { StyleSheet, View } from 'react-native';
+import { SceneArt, verticalArt } from '@/components/art';
 import { Icon, toIconName, type IconName } from '@/components/ui';
 import { mix } from '@/theme/mix';
-import { onGradient, onVerticalAccent } from '@/theme/tokens';
+import { onGradient, onGradientGlass, onVerticalAccent } from '@/theme/tokens';
 
 interface JobArtProps {
   verticalId: string;
@@ -59,12 +60,35 @@ export function JobArt({ verticalId, roleId, height, iconSize = 72 }: JobArtProp
             width: height * 1.05,
             height: height * 1.05,
             borderRadius: height,
-            backgroundColor: 'rgba(255, 255, 255, 0.28)',
+            backgroundColor: onGradientGlass.edge,
+          }}
+        />
+        {/* The vertical's picture, with the role's icon as a small badge on it. */}
+        <View
+          style={{
+            position: 'absolute',
+            right: height * 0.04,
+            top: height * 0.04,
             alignItems: 'center',
             justifyContent: 'center',
           }}
         >
-          <Icon name={role} size={iconSize} tint={onVerticalAccent} />
+          <SceneArt scene={verticalArt(verticalId).scene} size={height * 0.92} />
+          <View
+            style={{
+              position: 'absolute',
+              left: 0,
+              bottom: height * 0.06,
+              width: iconSize * 0.62,
+              height: iconSize * 0.62,
+              borderRadius: iconSize,
+              backgroundColor: onGradient,
+              alignItems: 'center',
+              justifyContent: 'center',
+            }}
+          >
+            <Icon name={role} size={iconSize * 0.36} tint={accent} />
+          </View>
         </View>
       </View>
     </View>

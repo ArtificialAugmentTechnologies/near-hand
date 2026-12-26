@@ -1,6 +1,7 @@
 import { VERTICALS } from '@app/shared';
 import { contrastRatio } from '@/theme/contrast';
 import {
+  bannerGradients,
   onGradient,
   onVerticalAccent,
   palettes,
@@ -8,6 +9,7 @@ import {
   textGradients,
   TONES,
   tones as tileTones,
+  type BannerTone,
   type ColorToken,
   type Scheme,
 } from '@/theme/tokens';
@@ -50,6 +52,15 @@ describe.each(Object.keys(palettes) as Scheme[])('%s theme', (scheme) => {
       expect(contrastRatio(onGradient, stop)).toBeGreaterThanOrEqual(AA_TEXT);
     }
   });
+
+  it.each(Object.keys(bannerGradients) as BannerTone[])(
+    'keeps text readable across the %s banner',
+    (tone) => {
+      for (const stop of bannerGradients[tone]) {
+        expect(contrastRatio(onGradient, stop)).toBeGreaterThanOrEqual(AA_TEXT);
+      }
+    },
+  );
 
   it.each(TONES)('keeps text readable on the %s tile', (tone) => {
     const { bg, ink, orb } = tileTones[scheme][tone];

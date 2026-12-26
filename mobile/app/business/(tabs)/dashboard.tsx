@@ -5,6 +5,7 @@ import { StatusBar } from 'expo-status-bar';
 import { useState } from 'react';
 import { useTranslation } from 'react-i18next';
 import { RefreshControl, ScrollView, View } from 'react-native';
+import { PromoCarousel, useBanners } from '@/components/art';
 import { AdCard } from '@/components/features/business/AdCard';
 import {
   DashboardHero,
@@ -32,6 +33,7 @@ export default function Dashboard() {
   const [refreshing, setRefreshing] = useState(false);
   const overview = useOverview();
   const { data: ads = [], isPending, error, refetch } = useAds();
+  const banners = useBanners('business');
 
   const today = dayKey(new Date());
   const todays = ads.filter(({ job }) => job.date === today && job.filled > 0);
@@ -79,6 +81,8 @@ export default function Dashboard() {
             ))}
           </View>
         )}
+
+        <PromoCarousel banners={banners} />
 
         <View className="flex-row gap-3 px-4">
           <Shortcut
